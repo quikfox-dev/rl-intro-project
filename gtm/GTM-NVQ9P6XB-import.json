@@ -1,0 +1,448 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-12-10 12:00:00",
+  "containerVersion": {
+    "name": "RL intro project - landing page funnel",
+    "container": {
+      "publicId": "GTM-NVQ9P6XB",
+      "usageContext": [
+        "WEB"
+      ]
+    },
+    "tag": [
+      {
+        "tagId": "1",
+        "name": "Google tag - GA4 (G-J3431BEJ0N)",
+        "type": "googtag",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "tagId",
+            "value": "G-J3431BEJ0N"
+          }
+        ],
+        "firingTriggerId": [
+          "2147479573"
+        ],
+        "tagFiringOption": "ONCE_PER_EVENT"
+      },
+      {
+        "tagId": "2",
+        "name": "GA4 event - buy_click",
+        "type": "gaawe",
+        "parameter": [
+          {
+            "type": "BOOLEAN",
+            "key": "sendEcommerceData",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "eventName",
+            "value": "buy_click"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "measurementIdOverride",
+            "value": "G-J3431BEJ0N"
+          },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "link_url"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Click URL}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "link_text"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Click Text}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "funnel_step"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "1_buy_click"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": [
+          "10"
+        ],
+        "tagFiringOption": "ONCE_PER_EVENT"
+      },
+      {
+        "tagId": "3",
+        "name": "GA4 event - signup_click",
+        "type": "gaawe",
+        "parameter": [
+          {
+            "type": "BOOLEAN",
+            "key": "sendEcommerceData",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "eventName",
+            "value": "signup_click"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "measurementIdOverride",
+            "value": "G-J3431BEJ0N"
+          },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "link_text"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Click Text}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "funnel_step"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "1_signup_click"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": [
+          "11"
+        ],
+        "tagFiringOption": "ONCE_PER_EVENT"
+      },
+      {
+        "tagId": "4",
+        "name": "GA4 event - sign_up (form submitted)",
+        "type": "gaawe",
+        "parameter": [
+          {
+            "type": "BOOLEAN",
+            "key": "sendEcommerceData",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "eventName",
+            "value": "sign_up"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "measurementIdOverride",
+            "value": "G-J3431BEJ0N"
+          },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "method"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - form_provider}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "form_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - form_id}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "funnel_step"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "2_sign_up"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": [
+          "12"
+        ],
+        "tagFiringOption": "ONCE_PER_EVENT"
+      },
+      {
+        "tagId": "5",
+        "name": "Custom HTML - Buy link passes GA4 IDs to Shopify",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>\n/*\n * GTM Custom HTML tag: \"Buy link - pass GA4 IDs to Shopify\"\n * Fires on: All Pages (DOM Ready)\n *\n * Right before the visitor follows the Buy link, add their GA4 client ID and\n * session ID to the Shopify cart permalink as cart attributes. Shopify keeps\n * cart attributes on the checkout, and the Shopify custom pixel\n * (shopify/custom-pixel-ga4.js) reads them back, so the purchase lands in the\n * same GA4 user and session as the Buy click.\n *\n * GA4 cross-domain linking (_gl) is also switched on in the GA4 admin. This is\n * the belt to that pair of braces: Shopify's cart permalink redirect can drop\n * the _gl parameter, but it always keeps cart attributes.\n */\n(function () {\n  var MEASUREMENT_ID = 'G-J3431BEJ0N';\n\n  function cookie(name) {\n    var parts = document.cookie.split('; ');\n    for (var i = 0; i < parts.length; i++) {\n      var kv = parts[i].split('=');\n      if (kv[0] === name) return decodeURIComponent(kv.slice(1).join('='));\n    }\n    return null;\n  }\n\n  // _ga = GA1.1.<random>.<timestamp>  ->  \"<random>.<timestamp>\"\n  function clientId() {\n    var c = cookie('_ga');\n    if (!c) return null;\n    var p = c.split('.');\n    return p.length >= 4 ? p[2] + '.' + p[3] : null;\n  }\n\n  // _ga_<ID> = GS2.1.s<session>$o1$...  or  GS1.1.<session>.1...\n  function sessionId() {\n    var c = cookie('_ga_' + MEASUREMENT_ID.replace('G-', ''));\n    if (!c) return null;\n    var m = c.match(/^GS\\d\\.\\d\\.s?(\\d+)/);\n    return m ? m[1] : null;\n  }\n\n  function decorate(e) {\n    var a = e.target && e.target.closest && e.target.closest('a#rl-buy-btn, a[href*=\"myshopify.com/cart/\"]');\n    if (!a) return;\n    try {\n      var url = new URL(a.href);\n      var cid = clientId();\n      var sid = sessionId();\n      if (cid) url.searchParams.set('attributes[ga_client_id]', cid);\n      if (sid) url.searchParams.set('attributes[ga_session_id]', sid);\n      a.href = url.toString();\n    } catch (err) { /* never block the Buy click */ }\n  }\n\n  // Capture phase, before the browser follows the link.\n  document.addEventListener('mousedown', decorate, true);\n  document.addEventListener('touchstart', decorate, true);\n  document.addEventListener('keydown', function (e) { if (e.key === 'Enter') decorate(e); }, true);\n})();\n</script>\n"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "firingTriggerId": [
+          "13"
+        ],
+        "tagFiringOption": "ONCE_PER_LOAD"
+      },
+      {
+        "tagId": "6",
+        "name": "Custom HTML - Listen for CRM form submission",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>\n/*\n * GTM Custom HTML tag: \"Listen for CRM form submission\"\n * Fires on: All Pages\n *\n * Records the completed sign-up, not the button click. It waits for the\n * CRM to confirm the submission, then pushes one dataLayer event:\n *   { event: 'signup_submitted', form_provider: 'kit', form_id }\n * The GA4 \"sign_up\" tag fires on that event.\n *\n * Kit (formerly ConvertKit) has no public JavaScript event for this. Its\n * embed script (ck.5.js) posts the form with fetch() to\n *   https://app.kit.com/forms/<form id>/subscriptions\n * and Kit answers {\"status\":\"success\"} once the subscriber is saved.\n * This tag watches for that answer.\n *\n * Why not watch the page: after a sign-up Kit may show its success message,\n * a redirect, or its own \"recommended newsletters\" pop-up, depending on\n * account settings. The server answer is the same in every case.\n *\n * Fallback: if a future Kit script stops using fetch, the filled-in\n * success message (\".formkit-alert-success\") is still counted. Each form\n * submission is counted once.\n */\n(function () {\n  if (window.__rlKitListener) return;\n  window.__rlKitListener = true;\n\n  var lastPush = 0;\n\n  function push(formId) {\n    // One sign-up = one event, even if both signals arrive.\n    if (Date.now() - lastPush < 3000) return;\n    lastPush = Date.now();\n    window.dataLayer = window.dataLayer || [];\n    window.dataLayer.push({\n      event: 'signup_submitted',\n      form_provider: 'kit',\n      form_id: String(formId || '')\n    });\n  }\n\n  // 1. Kit's server answer.\n  if (typeof window.fetch === 'function') {\n    var originalFetch = window.fetch;\n    window.fetch = function (input, init) {\n      var url = typeof input === 'string' ? input : (input && input.url) || '';\n      var match = /\\/forms\\/(\\d+)\\/subscriptions/.exec(url);\n      var result = originalFetch.apply(this, arguments);\n      if (match) {\n        result.then(function (response) {\n          if (!response.ok) return;\n          response.clone().json().then(function (body) {\n            if (body && body.status === 'success') push(match[1]);\n          }).catch(function () {});\n        }).catch(function () {});\n      }\n      return result;\n    };\n  }\n\n  // 2. Fallback: Kit's success message appears in the form.\n  new MutationObserver(function () {\n    var alerts = document.querySelectorAll('form.formkit-form .formkit-alert-success');\n    for (var i = 0; i < alerts.length; i++) {\n      var form = alerts[i].closest('form');\n      if (!alerts[i].textContent.replace(/\\s/g, '') || form.getAttribute('data-rl-counted')) continue;\n      form.setAttribute('data-rl-counted', '1');\n      push(form.getAttribute('data-sv-form') || form.getAttribute('data-uid'));\n    }\n  }).observe(document.documentElement, { subtree: true, childList: true, characterData: true });\n})();\n</script>\n"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "firingTriggerId": [
+          "2147479553"
+        ],
+        "tagFiringOption": "ONCE_PER_LOAD"
+      }
+    ],
+    "trigger": [
+      {
+        "triggerId": "10",
+        "name": "Click - Buy button",
+        "type": "LINK_CLICK",
+        "filter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Click ID}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "rl-buy-btn"
+              }
+            ]
+          }
+        ],
+        "waitForTags": {
+          "type": "BOOLEAN",
+          "value": "true"
+        },
+        "checkValidation": {
+          "type": "BOOLEAN",
+          "value": "false"
+        },
+        "waitForTagsTimeout": {
+          "type": "TEMPLATE",
+          "value": "1500"
+        }
+      },
+      {
+        "triggerId": "11",
+        "name": "Click - Sign Up button",
+        "type": "LINK_CLICK",
+        "filter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Click ID}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "rl-signup-btn"
+              }
+            ]
+          }
+        ],
+        "waitForTags": {
+          "type": "BOOLEAN",
+          "value": "false"
+        },
+        "checkValidation": {
+          "type": "BOOLEAN",
+          "value": "false"
+        }
+      },
+      {
+        "triggerId": "12",
+        "name": "Event - signup_submitted (CRM confirmed)",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "signup_submitted"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "triggerId": "13",
+        "name": "DOM Ready - All pages",
+        "type": "DOM_READY"
+      }
+    ],
+    "variable": [
+      {
+        "variableId": "20",
+        "name": "DLV - form_provider",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "form_provider"
+          },
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "variableId": "21",
+        "name": "DLV - form_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "form_id"
+          },
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          }
+        ]
+      }
+    ],
+    "builtInVariable": [
+      {
+        "type": "PAGE_URL",
+        "name": "Page URL"
+      },
+      {
+        "type": "PAGE_PATH",
+        "name": "Page Path"
+      },
+      {
+        "type": "EVENT",
+        "name": "Event"
+      },
+      {
+        "type": "CLICK_ELEMENT",
+        "name": "Click Element"
+      },
+      {
+        "type": "CLICK_ID",
+        "name": "Click ID"
+      },
+      {
+        "type": "CLICK_URL",
+        "name": "Click URL"
+      },
+      {
+        "type": "CLICK_TEXT",
+        "name": "Click Text"
+      }
+    ]
+  }
+}

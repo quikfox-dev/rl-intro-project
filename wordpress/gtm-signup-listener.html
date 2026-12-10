@@ -1,0 +1,73 @@
+<script>
+/*
+ * GTM Custom HTML tag: "Listen for CRM form submission"
+ * Fires on: All Pages
+ *
+ * Records the completed sign-up, not the button click. It waits for the
+ * CRM to confirm the submission, then pushes one dataLayer event:
+ *   { event: 'signup_submitted', form_provider: 'kit', form_id }
+ * The GA4 "sign_up" tag fires on that event.
+ *
+ * Kit (formerly ConvertKit) has no public JavaScript event for this. Its
+ * embed script (ck.5.js) posts the form with fetch() to
+ *   https://app.kit.com/forms/<form id>/subscriptions
+ * and Kit answers {"status":"success"} once the subscriber is saved.
+ * This tag watches for that answer.
+ *
+ * Why not watch the page: after a sign-up Kit may show its success message,
+ * a redirect, or its own "recommended newsletters" pop-up, depending on
+ * account settings. The server answer is the same in every case.
+ *
+ * Fallback: if a future Kit script stops using fetch, the filled-in
+ * success message (".formkit-alert-success") is still counted. Each form
+ * submission is counted once.
+ */
+(function () {
+  if (window.__rlKitListener) return;
+  window.__rlKitListener = true;
+
+  var lastPush = 0;
+
+  function push(formId) {
+    // One sign-up = one event, even if both signals arrive.
+    if (Date.now() - lastPush < 3000) return;
+    lastPush = Date.now();
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'signup_submitted',
+      form_provider: 'kit',
+      form_id: String(formId || '')
+    });
+  }
+
+  // 1. Kit's server answer.
+  if (typeof window.fetch === 'function') {
+    var originalFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      var match = /\/forms\/(\d+)\/subscriptions/.exec(url);
+      var result = originalFetch.apply(this, arguments);
+      if (match) {
+        result.then(function (response) {
+          if (!response.ok) return;
+          response.clone().json().then(function (body) {
+            if (body && body.status === 'success') push(match[1]);
+          }).catch(function () {});
+        }).catch(function () {});
+      }
+      return result;
+    };
+  }
+
+  // 2. Fallback: Kit's success message appears in the form.
+  new MutationObserver(function () {
+    var alerts = document.querySelectorAll('form.formkit-form .formkit-alert-success');
+    for (var i = 0; i < alerts.length; i++) {
+      var form = alerts[i].closest('form');
+      if (!alerts[i].textContent.replace(/\s/g, '') || form.getAttribute('data-rl-counted')) continue;
+      form.setAttribute('data-rl-counted', '1');
+      push(form.getAttribute('data-sv-form') || form.getAttribute('data-uid'));
+    }
+  }).observe(document.documentElement, { subtree: true, childList: true, characterData: true });
+})();
+</script>

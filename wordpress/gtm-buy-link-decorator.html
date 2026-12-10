@@ -1,0 +1,62 @@
+<script>
+/*
+ * GTM Custom HTML tag: "Buy link - pass GA4 IDs to Shopify"
+ * Fires on: All Pages (DOM Ready)
+ *
+ * Right before the visitor follows the Buy link, add their GA4 client ID and
+ * session ID to the Shopify cart permalink as cart attributes. Shopify keeps
+ * cart attributes on the checkout, and the Shopify custom pixel
+ * (shopify/custom-pixel-ga4.js) reads them back, so the purchase lands in the
+ * same GA4 user and session as the Buy click.
+ *
+ * GA4 cross-domain linking (_gl) is also switched on in the GA4 admin. This is
+ * the belt to that pair of braces: Shopify's cart permalink redirect can drop
+ * the _gl parameter, but it always keeps cart attributes.
+ */
+(function () {
+  var MEASUREMENT_ID = 'G-J3431BEJ0N';
+
+  function cookie(name) {
+    var parts = document.cookie.split('; ');
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split('=');
+      if (kv[0] === name) return decodeURIComponent(kv.slice(1).join('='));
+    }
+    return null;
+  }
+
+  // _ga = GA1.1.<random>.<timestamp>  ->  "<random>.<timestamp>"
+  function clientId() {
+    var c = cookie('_ga');
+    if (!c) return null;
+    var p = c.split('.');
+    return p.length >= 4 ? p[2] + '.' + p[3] : null;
+  }
+
+  // _ga_<ID> = GS2.1.s<session>$o1$...  or  GS1.1.<session>.1...
+  function sessionId() {
+    var c = cookie('_ga_' + MEASUREMENT_ID.replace('G-', ''));
+    if (!c) return null;
+    var m = c.match(/^GS\d\.\d\.s?(\d+)/);
+    return m ? m[1] : null;
+  }
+
+  function decorate(e) {
+    var a = e.target && e.target.closest && e.target.closest('a#rl-buy-btn, a[href*="myshopify.com/cart/"]');
+    if (!a) return;
+    try {
+      var url = new URL(a.href);
+      var cid = clientId();
+      var sid = sessionId();
+      if (cid) url.searchParams.set('attributes[ga_client_id]', cid);
+      if (sid) url.searchParams.set('attributes[ga_session_id]', sid);
+      a.href = url.toString();
+    } catch (err) { /* never block the Buy click */ }
+  }
+
+  // Capture phase, before the browser follows the link.
+  document.addEventListener('mousedown', decorate, true);
+  document.addEventListener('touchstart', decorate, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter') decorate(e); }, true);
+})();
+</script>

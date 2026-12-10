@@ -1,0 +1,110 @@
+<!--
+  Sign-up pop-up for the landing page (Elementor HTML widget).
+
+  Why custom: Elementor's free version has no Form widget and no Popup
+  builder (both are Pro). A native <dialog> is about 40 lines, accessible by
+  default (focus trap, Esc to close), and loads nothing extra.
+
+  Kit's own embedded form (form 10313409) renders inside #rl-form, so
+  submissions go straight to Kit. Tracking does not live here: Google Tag Manager
+  listens for the CRM's "form submitted" event (see gtm/).
+-->
+<dialog id="rl-signup" aria-labelledby="rl-signup-title">
+  <button type="button" class="rl-close" aria-label="Close">&times;</button>
+  <p class="rl-eyebrow">Free preview</p>
+  <h2 id="rl-signup-title">Read Chapter 1 free</h2>
+  <p class="rl-lede">Tell us where to send it. The chapter arrives in your inbox in a minute.</p>
+  <div id="rl-form"><script async data-uid="18ea9e5cbd" src="https://rl-intro-project.kit.com/18ea9e5cbd/index.js"></script></div>
+  <p class="rl-fine">No spam. Unsubscribe any time.</p>
+</dialog>
+
+<style>
+  #rl-signup {
+    width: min(440px, calc(100vw - 32px));
+    border: 0;
+    border-radius: 14px;
+    padding: 40px 36px 28px;
+    background: #FAF8F4;
+    color: #1C1C1E;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .25);
+    font-family: Inter, system-ui, sans-serif;
+  }
+  #rl-signup::backdrop { background: rgba(28, 28, 30, .55); backdrop-filter: blur(2px); }
+  #rl-signup .rl-close {
+    position: absolute; top: 12px; right: 14px;
+    border: 0; background: none; font-size: 28px; line-height: 1;
+    color: #6B6B6B; cursor: pointer; padding: 4px 8px;
+  }
+  #rl-signup .rl-close:hover { color: #1C1C1E; }
+  #rl-signup .rl-eyebrow {
+    margin: 0 0 8px; font-size: 12px; letter-spacing: .18em;
+    text-transform: uppercase; color: #967044;
+  }
+  #rl-signup h2 {
+    margin: 0 0 10px; font-family: "Playfair Display", Georgia, serif;
+    font-weight: 500; font-size: 32px; line-height: 1.15;
+  }
+  #rl-signup .rl-lede { margin: 0 0 22px; font-size: 15px; line-height: 1.55; color: #4A4A4A; }
+  /* Kit's inline form, restyled to match the page */
+  #rl-signup .formkit-form { max-width: none !important; background: transparent !important; border: 0 !important; }
+  #rl-signup .formkit-form [data-style="clean"] { padding: 0 !important; }
+  #rl-signup .formkit-input { font-family: Inter, system-ui, sans-serif !important; border-radius: 8px !important; }
+  #rl-signup .formkit-submit { border-radius: 8px !important; font-family: Inter, system-ui, sans-serif !important; font-weight: 600 !important; }
+  #rl-signup .rl-fine { margin: 14px 0 0; font-size: 12px; color: #8C8C8C; text-align: center; }
+</style>
+
+<script>
+  (function () {
+    var dialog = document.getElementById('rl-signup');
+    if (!dialog) return;
+
+    function open(e) {
+      if (e) e.preventDefault();
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    }
+
+    // The Sign Up button has the CSS ID "rl-signup-btn" and links to #signup.
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest('#rl-signup-btn, a[href="#signup"]');
+      if (trigger) open(e);
+    });
+
+    dialog.querySelector('.rl-close').addEventListener('click', function () { dialog.close(); });
+
+    // Click on the dimmed backdrop closes the dialog.
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+
+    // Opening the page with #signup in the URL opens the form directly.
+    if (location.hash === '#signup') open();
+
+    // Kit sometimes shows its own window on top of the page: a spam check
+    // before saving the sign-up, or newsletter recommendations after it.
+    // A modal <dialog> always sits above everything else, so it would hide
+    // that window. Step aside while Kit's window is open, then come back so
+    // the visitor sees the success message.
+    var steppedAside = false;
+    function kitWindowShowing() {
+      // Kit hides its window with display:none instead of removing it.
+      var windows = document.querySelectorAll('body > .formkit-overlay');
+      for (var i = 0; i < windows.length; i++) {
+        if (getComputedStyle(windows[i]).display !== 'none') return true;
+      }
+      return false;
+    }
+    new MutationObserver(function () {
+      var showing = kitWindowShowing();
+      if (showing && dialog.open) {
+        steppedAside = true;
+        dialog.close();
+      } else if (!showing && steppedAside) {
+        steppedAside = false;
+        open();
+      }
+    }).observe(document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class']
+    });
+  })();
+</script>
