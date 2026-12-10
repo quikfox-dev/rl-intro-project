@@ -96,12 +96,68 @@ def fetch_ga4(start: str, end: str) -> dict:
         metrics=[Metric(name="purchaseRevenue"), Metric(name="transactions")],
     ))
     rev = revenue.rows[0].metric_values if revenue.rows else None
+
+    # Tracking health: the last day each event arrived, over the 14 days to END_DATE.
+    by_day = client.run_report(RunReportRequest(
+        property=f"properties/{prop}",
+        date_ranges=[DateRange(
+            start_date=(dt.date.fromisoformat(end) - dt.timedelta(days=13)).isoformat(),
+            end_date=end,
+        )],
+        dimensions=[Dimension(name="eventName"), Dimension(name="date")],
+        metrics=[Metric(name="eventCount")],
+        dimension_filter=FilterExpression(filter=Filter(
+            field_name="eventName",
+            in_list_filter=Filter.InListFilter(values=FUNNEL_EVENTS),
+        )),
+    ))
+    last_seen: dict[str, str] = {}
+    for row in by_day.rows:
+        name, day = row.dimension_values[0].value, row.dimension_values[1].value
+        iso = f"{day[:4]}-{day[4:6]}-{day[6:]}"
+        if int(row.metric_values[0].value) and iso > last_seen.get(name, ""):
+            last_seen[name] = iso
+
     return {
         "connected": True,
         "events": counts,
         "purchase_revenue": float(rev[0].value) if rev else 0.0,
         "transactions": int(rev[1].value) if rev else 0,
+        "health": tracking_health(last_seen, end),
     }
+
+
+# Each event and the step that leads to it.
+UPSTREAM = {
+    "buy_click": "page_view",
+    "begin_checkout": "buy_click",
+    "purchase": "begin_checkout",
+    "signup_click": "page_view",
+    "sign_up": "signup_click",
+}
+
+
+def tracking_health(last_seen: dict[str, str], end: str, grace_days: int = 3) -> list[dict]:
+    """Flag an event that stopped arriving while the step before it still happens.
+
+    "ok"      seen within the last few days
+    "check"   the step before happened recently but this event did not:
+              usually a broken tag, a renamed button or a changed form
+    "quiet"   the step before did not happen either, so silence proves nothing
+    """
+    cutoff = (dt.date.fromisoformat(end) - dt.timedelta(days=grace_days)).isoformat()
+    recent = lambda name: last_seen.get(name, "") > cutoff  # noqa: E731
+    out = []
+    for name in FUNNEL_EVENTS:
+        before = UPSTREAM.get(name)
+        if recent(name):
+            status = "ok"
+        elif before and recent(before):
+            status = "check"
+        else:
+            status = "quiet"
+        out.append({"event": name, "last_seen": last_seen.get(name), "status": status})
+    return out
 
 
 # ---------------------------------------------------------------- Shopify
@@ -153,7 +209,11 @@ def fetch_shopify(start: str, end: str) -> dict:
         timeout=30,
     )
     r.raise_for_status()
-    orders = r.json()["data"]["orders"]["nodes"]
+    body = r.json()
+    if body.get("errors") or not body.get("data"):
+        # e.g. a missing read_orders scope or protected customer data access
+        raise RuntimeError("; ".join(e.get("message", "") for e in body.get("errors", [])) or "no data")
+    orders = body["data"]["orders"]["nodes"]
 
     out, revenue, upsell_orders, upsell_revenue = [], 0.0, 0, 0.0
     for o in orders:
@@ -261,17 +321,38 @@ def summarize(data: dict) -> dict:
     return {"text": text, "source": response.model}
 
 
+def plural(n: int, word: str) -> str:
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
 def template_summary(data: dict) -> str:
+    ga_on, shop, crm = data["ga4"].get("connected"), data["shopify"], data["crm"]
     ga = data["ga4"].get("events", {})
     def n(e): return ga.get(e, {}).get("events", 0)
-    shop = data["shopify"]
-    parts = [
-        f'{n("buy_click")} Buy clicks led to {shop.get("orders", n("purchase"))} orders.',
-        f'{n("signup_click")} Sign Up clicks led to {n("sign_up")} completed sign-ups.',
-    ]
-    if shop.get("connected") and data["ga4"].get("connected") and shop["orders"] != n("purchase"):
-        parts.append(f'GA4 recorded {n("purchase")} purchases but Shopify has {shop["orders"]} orders, so check the pixel.')
+    parts = []
+    if ga_on:
+        orders = shop["orders"] if shop.get("connected") else n("purchase")
+        parts.append(f'{plural(n("buy_click"), "Buy click")} led to {plural(orders, "order")}.')
+        signups = crm["signups_in_period"] if crm.get("connected") else n("sign_up")
+        parts.append(f'{plural(n("signup_click"), "Sign Up click")} led to {plural(signups, "completed sign-up")}.')
+        if shop.get("connected") and shop["orders"] != n("purchase"):
+            parts.append(f'GA4 recorded {plural(n("purchase"), "purchase")} but Shopify has {plural(shop["orders"], "order")}, so check the pixel.')
+    else:
+        if shop.get("connected"):
+            parts.append(f'Shopify has {plural(shop["orders"], "order")} worth ${shop["revenue"]:.2f}.')
+        if crm.get("connected"):
+            parts.append(f'{plural(crm["signups_in_period"], "person")} signed up for Chapter 1.'.replace("persons", "people"))
+        parts.append("GA4 is not connected yet, so clicks are not shown.")
     return " ".join(parts)
+
+
+def safely(fetch, *args, **fallback) -> dict:
+    """One broken source must not blank the whole dashboard."""
+    try:
+        return fetch(*args)
+    except Exception as exc:  # noqa: BLE001 - reported on the dashboard instead
+        print(f"{fetch.__name__} failed: {exc}")
+        return {"connected": False, "error": type(exc).__name__, **fallback}
 
 
 def main() -> None:
@@ -279,11 +360,17 @@ def main() -> None:
     data = {
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "period": {"start": start, "end": end},
-        "ga4": fetch_ga4(start, end),
-        "shopify": fetch_shopify(start, end),
-        "crm": fetch_crm(start, end),
+        "ga4": safely(fetch_ga4, start, end),
+        "shopify": safely(fetch_shopify, start, end),
+        "crm": safely(fetch_crm, start, end, provider="Kit"),
     }
-    data["summary"] = summarize(data)
+    if not any(data[k].get("connected") for k in ("ga4", "shopify", "crm")):
+        # Nothing to show yet (no credentials). Keep the current page as it is.
+        print("No source connected. Left", OUT, "unchanged.")
+        return
+    data["summary"] = safely(summarize, data)
+    if "text" not in data["summary"]:
+        data["summary"] = {"text": template_summary(data), "source": "template"}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("window.DASHBOARD_DATA = " + json.dumps(data, indent=2) + ";\n", encoding="utf-8")
     print("Wrote", OUT)

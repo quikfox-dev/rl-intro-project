@@ -100,7 +100,7 @@
   th { text-align: left; color: var(--text-muted); font-weight: 500; font-size: 12px; padding: 0 8px 8px 0; border-bottom: 1px solid var(--border); }
   td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
   tr:last-child td { border-bottom: 0; }
-  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   .ok { color: var(--good); font-weight: 600; }
   .warn { color: var(--warn); font-weight: 600; }
   .muted { color: var(--text-muted); }
@@ -178,6 +178,25 @@
     </div>
   </section>
 
+  <section class="grid2">
+    <div class="card">
+      <h2>Is the tracking still working?</h2>
+      <p class="sub">The last day each event arrived. A step that goes quiet while the step before it still happens usually means a broken tag. GA4 needs up to a day to process events, so check again tomorrow before acting on a new flag.</p>
+      <table id="t-health">
+        <thead><tr><th>Event</th><th>Last seen</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Sign-ups by source</h2>
+      <p class="sub">From the CRM, using the UTM source of the page the visitor signed up on.</p>
+      <table id="t-sources">
+        <thead><tr><th>Source</th><th class="n">Sign-ups</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="card">
     <h2>Recent orders</h2>
     <p class="sub">From Shopify. "Linked" means the order carries the landing page visitor's GA4 ID.</p>
@@ -199,9 +218,9 @@
   if (!D) { $('summary').textContent = 'No data yet. Run scripts/fetch_metrics.py.'; return; }
 
   var ga = D.ga4 || {}, shop = D.shopify || {}, crm = D.crm || {};
-  var ev = function (name, key) { return ((ga.events || {})[name] || {})[key || 'events'] || 0; };
+  var ev = function (name, key) { return ga.connected ? (((ga.events || {})[name] || {})[key || 'events'] || 0) : null; };
   var fmt = function (n) { return n == null ? '–' : Number(n).toLocaleString('en-US'); };
-  var money = function (n) { return '$' + Number(n || 0).toFixed(2); };
+  var money = function (n) { return n == null ? '–' : '$' + Number(n).toFixed(2); };
   var pct = function (a, b) { return b ? Math.round((a / b) * 100) + '%' : '–'; };
 
   // Header
@@ -235,6 +254,7 @@
   // Funnels: users per step, so a double click doesn't inflate a step.
   var tip = $('tip');
   function funnel(el, steps) {
+    if (!ga.connected) { el.innerHTML = '<p class="muted">Needs GA4, which is not connected yet.</p>'; return; }
     var top = Math.max.apply(null, steps.map(function (s) { return s[1]; })) || 1;
     steps.forEach(function (s, i) {
       var row = document.createElement('div');
@@ -271,8 +291,9 @@
   function check(label, gaVal, truthVal, truthName, connected, isMoney, explain) {
     var tr = document.createElement('tr');
     var show = isMoney ? money : fmt;
-    var diff = Math.round(Math.abs(gaVal - (truthVal || 0)) * 100) / 100;
+    var diff = Math.round(Math.abs((gaVal || 0) - (truthVal || 0)) * 100) / 100;
     var status = !connected ? '<span class="muted">Not connected</span>'
+      : !ga.connected ? '<span class="muted">GA4 not connected</span>'
       : diff === 0 ? '<span class="ok">✓ Match</span>'
       : '<span class="warn">⚠ Off by ' + show(diff) + '</span>' + (explain ? '<br><span class="muted">' + explain(diff) + '</span>' : '');
     tr.innerHTML = '<td>' + label + '</td><td class="n">' + show(gaVal) + '</td><td class="n">' +
@@ -280,7 +301,7 @@
     $('t-check').querySelector('tbody').appendChild(tr);
   }
   check('Purchases', ev('purchase'), shop.orders, 'Shopify', shop.connected);
-  check('Revenue', ga.purchase_revenue || 0, shop.revenue, 'Shopify', shop.connected, true, function (diff) {
+  check('Revenue', ga.connected ? (ga.purchase_revenue || 0) : null, shop.revenue, 'Shopify', shop.connected, true, function (diff) {
     // A one-click upsell is added to the order after the purchase event has fired.
     return Math.abs(diff - (shop.upsell_revenue || 0)) < 0.01
       ? 'Equals the upsell revenue, which is added after GA4 records the purchase.'
@@ -288,7 +309,7 @@
   });
   check('Sign-ups', ev('sign_up'), crmSignups, crm.provider || 'CRM', crm.connected, false, function () {
     // The CRM also counts people GA4 cannot see, such as visitors with an ad blocker.
-    return ev('sign_up') < crmSignups ? 'Usually visitors whose browser blocks GA4. The CRM count is the real one.' : '';
+    return ev('sign_up') < crmSignups ? 'GA4 needs up to a day to process events, and it never sees visitors who block it. The CRM count is the real one.' : '';
   });
 
   // Upsell
@@ -298,6 +319,28 @@
    ['Extra revenue from the offer', money(shop.upsell_revenue)],
    ['Average order', shop.orders ? money(shop.revenue / shop.orders) : '–']
   ].forEach(function (r) { up.innerHTML += '<tr><td>' + r[0] + '</td><td class="n">' + r[1] + '</td></tr>'; });
+
+  // Tracking health
+  var LABELS = { page_view: 'Landing page view', buy_click: 'Buy click', begin_checkout: 'Checkout started',
+                 purchase: 'Purchase', signup_click: 'Sign Up click', sign_up: 'Sign-up' };
+  var hb = $('t-health').querySelector('tbody');
+  if (!ga.connected || !ga.health) {
+    hb.innerHTML = '<tr><td colspan="3" class="muted">Needs GA4.</td></tr>';
+  } else {
+    ga.health.forEach(function (h) {
+      var status = h.status === 'ok' ? '<span class="ok">✓ Arriving</span>'
+        : h.status === 'check' ? '<span class="warn">⚠ Check the tag</span>'
+        : '<span class="muted">No recent traffic</span>';
+      hb.innerHTML += '<tr><td>' + (LABELS[h.event] || h.event) + ' <span class="muted">' + h.event + '</span></td><td>' +
+        (h.last_seen || '<span class="muted">Not in 14 days</span>') + '</td><td>' + status + '</td></tr>';
+    });
+  }
+
+  // Sign-ups by source
+  var sb = $('t-sources').querySelector('tbody');
+  var sources = Object.keys(crm.by_utm_source || {}).sort(function (a, b) { return crm.by_utm_source[b] - crm.by_utm_source[a]; });
+  sources.forEach(function (k) { sb.innerHTML += '<tr><td>' + k + '</td><td class="n">' + fmt(crm.by_utm_source[k]) + '</td></tr>'; });
+  if (!sources.length) sb.innerHTML = '<tr><td colspan="2" class="muted">' + (crm.connected ? 'No sign-ups in this period.' : 'Needs the CRM.') + '</td></tr>';
 
   // Orders
   var ob = $('t-orders').querySelector('tbody');

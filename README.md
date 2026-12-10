@@ -41,7 +41,7 @@ GA4 + Shopify + Kit APIs ─► scripts/fetch_metrics.py ─► dashboard/ (dail
 | `wordpress/gtm-signup-listener.html` | GTM tag: waits for Kit to confirm the new subscriber, then pushes `signup_submitted`. |
 | `gtm/GTM-NVQ9P6XB-import.json` | Importable GTM container (all tags, triggers and variables). Built by `scripts/build_gtm_container.py`. |
 | `shopify/custom-pixel-ga4.js` | Shopify Customer Events custom pixel: `begin_checkout`, `add_payment_info`, `purchase` into the same GA4 property. |
-| `dashboard/index.html` | One-page dashboard. Reads `dashboard/data.js`. |
+| `dashboard/index.html` | One-page dashboard: the four headline numbers, both funnels, GA4 checked against Shopify and Kit, the upsell, a tracking health check and sign-ups by source. Reads `dashboard/data.js`. |
 | `dashboard/data.js` | The numbers, written by `scripts/fetch_metrics.py`. |
 | `scripts/fetch_metrics.py` | Pulls GA4, Shopify and Kit numbers, checks they agree, and writes an optional plain-English summary with the Claude API. |
 | `scripts/setup_gcp_wif.sh` | One-time Google Cloud setup so GitHub Actions reads GA4 with no key file (Workload Identity Federation). |
