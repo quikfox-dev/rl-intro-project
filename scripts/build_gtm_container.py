@@ -48,21 +48,25 @@ def equals(var, value):
     return {"type": "EQUALS", "parameter": [t("arg0", var), t("arg1", value)]}
 
 
+def starts_with(var, value):
+    return {"type": "STARTS_WITH", "parameter": [t("arg0", var), t("arg1", value)]}
+
+
 triggers = [
     {
         "triggerId": "10",
-        "name": "Click - Buy button",
+        "name": "Click - any Buy button (ID starts with rl-buy-btn)",
         "type": "LINK_CLICK",
-        "filter": [equals("{{Click ID}}", "rl-buy-btn")],
+        "filter": [starts_with("{{Click ID}}", "rl-buy-btn")],
         "waitForTags": {"type": "BOOLEAN", "value": "true"},
         "checkValidation": {"type": "BOOLEAN", "value": "false"},
         "waitForTagsTimeout": {"type": "TEMPLATE", "value": "1500"},
     },
     {
         "triggerId": "11",
-        "name": "Click - Sign Up button",
+        "name": "Click - any Sign Up button (ID starts with rl-signup-btn)",
         "type": "LINK_CLICK",
-        "filter": [equals("{{Click ID}}", "rl-signup-btn")],
+        "filter": [starts_with("{{Click ID}}", "rl-signup-btn")],
         "waitForTags": {"type": "BOOLEAN", "value": "false"},
         "checkValidation": {"type": "BOOLEAN", "value": "false"},
     },
@@ -127,10 +131,10 @@ tags = [
         "tagFiringOption": "ONCE_PER_EVENT",
     },
     ga4_event("2", "GA4 event - buy_click", "buy_click", "10", [
-        ("link_url", "{{Click URL}}"), ("link_text", "{{Click Text}}"), ("funnel_step", "1_buy_click"),
+        ("link_url", "{{Click URL}}"), ("link_text", "{{Click Text}}"), ("button_id", "{{Click ID}}"), ("funnel_step", "1_buy_click"),
     ]),
     ga4_event("3", "GA4 event - signup_click", "signup_click", "11", [
-        ("link_text", "{{Click Text}}"), ("funnel_step", "1_signup_click"),
+        ("link_text", "{{Click Text}}"), ("button_id", "{{Click ID}}"), ("funnel_step", "1_signup_click"),
     ]),
     ga4_event("4", "GA4 event - sign_up (form submitted)", "sign_up", "12", [
         ("method", "{{DLV - form_provider}}"), ("form_id", "{{DLV - form_id}}"), ("funnel_step", "2_sign_up"),

@@ -118,13 +118,13 @@ if __name__ == "__main__":
     pdf("chapter-1-free.pdf", "Chapter 1", "Free preview",
         ["Thank you for signing up. This file stands in for the real first chapter, "
          "which the author's team would supply.",
-         "In the live funnel, Kit sends this file automatically a few seconds "
-         "after the sign-up form is submitted, and tags the contact with its source."])
+         "In the live funnel, Kit sends a link to this file in its confirmation email "
+         "right after the sign-up form is submitted."])
     pdf("workbook.pdf", "The Workbook", "Companion exercises",
         ["Thank you for your order. This file stands in for the real workbook.",
-         "It was offered as a one-click upsell right after checkout, and delivered "
-         "automatically by Shopify's Digital Downloads app."])
+         "It was offered as a one-click upsell right after checkout and is "
+         "delivered by Shopify's Digital Products app."])
     pdf("audiobook.pdf", "The Audiobook", "Download instructions",
         ["Thank you for your order. This file stands in for the audiobook download "
-         "instructions. It was added as an order bump in the cart."])
+         "instructions. It is offered after checkout if the workbook is declined."])
     print("Assets written to", IMG, "and", PDF)

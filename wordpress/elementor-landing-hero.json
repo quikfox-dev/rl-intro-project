@@ -58,7 +58,7 @@
             "flex_direction": "row",
             "padding": {
               "unit": "px",
-              "top": "28",
+              "top": "26",
               "right": "0",
               "bottom": "0",
               "left": "0",
@@ -67,34 +67,24 @@
           },
           "elements": [
             {
-              "id": "a11ce00",
+              "id": "a11ce0b",
               "elType": "widget",
-              "widgetType": "heading",
+              "widgetType": "html",
               "settings": {
-                "title": "Ryan Levesque",
-                "header_size": "div",
-                "title_color": "#1C1C1E",
-                "typography_typography": "custom",
-                "typography_font_family": "Inter",
-                "typography_font_size": {
-                  "unit": "px",
-                  "size": 13,
+                "html": "<style>\n  .rl-header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%;\n    padding: 0 0 22px; border-bottom: 1px solid rgba(150,112,68,.30); box-shadow: 0 16px 24px -24px rgba(28,28,30,.45); }\n  .rl-header::after { content: \"\"; position: absolute; left: 50%; bottom: -4px; width: 7px; height: 7px; transform: translateX(-50%) rotate(45deg);\n    background: #FAF8F4; border: 1px solid rgba(150,112,68,.55); }\n  .rl-brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: #1C1C1E; }\n  .rl-brand__mark { width: 40px; height: 40px; border: 1px solid #967044; border-radius: 50%; display: grid; place-items: center;\n    font: italic 400 16px/1 \"Playfair Display\", Georgia, serif; color: #967044; letter-spacing: .5px; }\n  .rl-brand__name { font: 600 13px/1 Inter, system-ui, sans-serif; letter-spacing: .26em; text-transform: uppercase; }\n  .rl-nav { display: flex; align-items: center; gap: 30px; }\n  .rl-nav a { font: 500 14px/1 Inter, system-ui, sans-serif; color: #1C1C1E; text-decoration: none; letter-spacing: .2px; }\n  #rl-signup-btn-nav { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 4px; transition: background-size .25s; }\n  #rl-signup-btn-nav:hover { background-size: 100% 1px; }\n  .rl-nav a.rl-nav__buy { border: 1px solid #2E4A3D; color: #2E4A3D; padding: 12px 20px; border-radius: 3px; transition: background .2s, color .2s; }\n  .rl-nav a.rl-nav__buy:hover { background: #2E4A3D; color: #FAF8F4; }\n  @media (max-width: 767px) {\n    .rl-header { padding-bottom: 16px; }\n    #rl-signup-btn-nav { display: none; }\n    .rl-brand { gap: 10px; }\n    .rl-brand__mark { width: 34px; height: 34px; font-size: 14px; }\n    .rl-brand__name { font-size: 11px; letter-spacing: .2em; }\n    .rl-nav a.rl-nav__buy { padding: 10px 14px; font-size: 13px; }\n  }\n</style>\n<header class=\"rl-header\">\n  <a class=\"rl-brand\" href=\"/\" aria-label=\"Ryan Levesque, home\">\n    <span class=\"rl-brand__mark\" aria-hidden=\"true\">RL</span><span class=\"rl-brand__name\">Ryan Levesque</span>\n  </a>\n  <nav class=\"rl-nav\" aria-label=\"Quick links\">\n    <a id=\"rl-signup-btn-nav\" href=\"#signup\">Read Chapter 1</a>\n    <a id=\"rl-buy-btn-nav\" class=\"rl-nav__buy\" href=\"https://rl-intro-project.myshopify.com/cart/58541535035735:1?attributes[landing_source]=wp_nav&utm_source=wordpress&utm_medium=landing_page&utm_campaign=return_to_real\">Buy &middot; $24.99</a>\n  </nav>\n</header>",
+                "_element_width": "initial",
+                "_element_custom_width": {
+                  "unit": "%",
+                  "size": 100,
                   "sizes": []
-                },
-                "typography_font_weight": "600",
-                "typography_letter_spacing": {
-                  "unit": "px",
-                  "size": 3.2,
-                  "sizes": []
-                },
-                "typography_text_transform": "uppercase"
+                }
               },
               "elements": []
             }
           ]
         },
         {
-          "id": "a11ce0b",
+          "id": "a11ce0a",
           "elType": "container",
           "isInner": true,
           "settings": {
@@ -117,7 +107,7 @@
           },
           "elements": [
             {
-              "id": "a11ce08",
+              "id": "a11ce07",
               "elType": "container",
               "isInner": true,
               "settings": {
@@ -137,7 +127,7 @@
               },
               "elements": [
                 {
-                  "id": "a11ce01",
+                  "id": "a11ce00",
                   "elType": "widget",
                   "widgetType": "heading",
                   "settings": {
@@ -148,13 +138,13 @@
                     "typography_font_family": "Inter",
                     "typography_font_size": {
                       "unit": "px",
-                      "size": 13,
+                      "size": 12,
                       "sizes": []
                     },
                     "typography_font_weight": "600",
                     "typography_letter_spacing": {
                       "unit": "px",
-                      "size": 2.6,
+                      "size": 2.8,
                       "sizes": []
                     },
                     "typography_text_transform": "uppercase",
@@ -162,29 +152,30 @@
                       "unit": "px",
                       "top": "0",
                       "right": "0",
-                      "bottom": "18",
+                      "bottom": "20",
                       "left": "0",
                       "isLinked": false
-                    }
+                    },
+                    "_css_classes": "rl-eyebrow"
                   },
                   "elements": []
                 },
                 {
-                  "id": "a11ce02",
+                  "id": "a11ce01",
                   "elType": "widget",
                   "widgetType": "heading",
                   "settings": {
-                    "title": "Return to Real",
+                    "title": "Return to <em>Real</em>",
                     "header_size": "h1",
                     "title_color": "#1C1C1E",
                     "typography_typography": "custom",
                     "typography_font_family": "Playfair Display",
                     "typography_font_size": {
                       "unit": "px",
-                      "size": 84,
+                      "size": 86,
                       "sizes": []
                     },
-                    "typography_font_weight": "500",
+                    "typography_font_weight": "400",
                     "typography_line_height": {
                       "unit": "em",
                       "size": 1.0,
@@ -197,7 +188,7 @@
                     },
                     "typography_font_size_mobile": {
                       "unit": "px",
-                      "size": 52,
+                      "size": 54,
                       "sizes": []
                     },
                     "_margin": {
@@ -212,7 +203,7 @@
                   "elements": []
                 },
                 {
-                  "id": "a11ce03",
+                  "id": "a11ce02",
                   "elType": "widget",
                   "widgetType": "text-editor",
                   "settings": {
@@ -259,7 +250,7 @@
                   "elements": []
                 },
                 {
-                  "id": "a11ce06",
+                  "id": "a11ce05",
                   "elType": "container",
                   "isInner": true,
                   "settings": {
@@ -285,7 +276,7 @@
                   },
                   "elements": [
                     {
-                      "id": "a11ce04",
+                      "id": "a11ce03",
                       "elType": "widget",
                       "widgetType": "button",
                       "settings": {
@@ -297,37 +288,37 @@
                           "custom_attributes": ""
                         },
                         "button_css_id": "rl-buy-btn",
-                        "background_color": "#1C1C1E",
+                        "background_color": "#2E4A3D",
                         "button_text_color": "#FAF8F4",
-                        "button_background_hover_color": "#000000",
+                        "button_background_hover_color": "#1F3329",
                         "hover_color": "#FFFFFF",
                         "typography_typography": "custom",
                         "typography_font_family": "Inter",
                         "typography_font_size": {
                           "unit": "px",
-                          "size": 16,
+                          "size": 15,
                           "sizes": []
                         },
                         "typography_font_weight": "600",
                         "typography_letter_spacing": {
                           "unit": "px",
-                          "size": 0.2,
+                          "size": 0.6,
                           "sizes": []
                         },
                         "text_padding": {
                           "unit": "px",
-                          "top": "18",
-                          "right": "30",
-                          "bottom": "18",
-                          "left": "30",
+                          "top": "19",
+                          "right": "32",
+                          "bottom": "19",
+                          "left": "32",
                           "isLinked": false
                         },
                         "border_radius": {
                           "unit": "px",
-                          "top": "8",
-                          "right": "8",
-                          "bottom": "8",
-                          "left": "8",
+                          "top": "3",
+                          "right": "3",
+                          "bottom": "3",
+                          "left": "3",
                           "isLinked": false
                         },
                         "align_mobile": "justify"
@@ -335,7 +326,7 @@
                       "elements": []
                     },
                     {
-                      "id": "a11ce05",
+                      "id": "a11ce04",
                       "elType": "widget",
                       "widgetType": "button",
                       "settings": {
@@ -348,8 +339,8 @@
                         },
                         "button_css_id": "rl-signup-btn",
                         "background_color": "rgba(0,0,0,0)",
-                        "button_text_color": "#1C1C1E",
-                        "button_background_hover_color": "#1C1C1E",
+                        "button_text_color": "#2E4A3D",
+                        "button_background_hover_color": "#2E4A3D",
                         "hover_color": "#FAF8F4",
                         "border_border": "solid",
                         "border_width": {
@@ -360,34 +351,34 @@
                           "left": "1.5",
                           "isLinked": false
                         },
-                        "border_color": "#1C1C1E",
+                        "border_color": "#2E4A3D",
                         "typography_typography": "custom",
                         "typography_font_family": "Inter",
                         "typography_font_size": {
                           "unit": "px",
-                          "size": 16,
+                          "size": 15,
                           "sizes": []
                         },
                         "typography_font_weight": "600",
                         "typography_letter_spacing": {
                           "unit": "px",
-                          "size": 0.2,
+                          "size": 0.6,
                           "sizes": []
                         },
                         "text_padding": {
                           "unit": "px",
-                          "top": "18",
-                          "right": "30",
-                          "bottom": "18",
-                          "left": "30",
+                          "top": "19",
+                          "right": "32",
+                          "bottom": "19",
+                          "left": "32",
                           "isLinked": false
                         },
                         "border_radius": {
                           "unit": "px",
-                          "top": "8",
-                          "right": "8",
-                          "bottom": "8",
-                          "left": "8",
+                          "top": "3",
+                          "right": "3",
+                          "bottom": "3",
+                          "left": "3",
                           "isLinked": false
                         },
                         "align_mobile": "justify"
@@ -397,11 +388,11 @@
                   ]
                 },
                 {
-                  "id": "a11ce07",
+                  "id": "a11ce06",
                   "elType": "widget",
                   "widgetType": "text-editor",
                   "settings": {
-                    "editor": "<p>Free US shipping &nbsp;\u00b7&nbsp; Secure checkout by Shopify</p>",
+                    "editor": "<p>Free US shipping &nbsp;\u00b7&nbsp; Secure checkout by Shopify &nbsp;\u00b7&nbsp; Chapter 1 free, no card needed</p>",
                     "text_color": "#8A857D",
                     "typography_typography": "custom",
                     "typography_font_family": "Inter",
@@ -430,11 +421,12 @@
               ]
             },
             {
-              "id": "a11ce0a",
+              "id": "a11ce09",
               "elType": "container",
               "isInner": true,
               "settings": {
                 "content_width": "full",
+                "css_classes": "rl-cover-col",
                 "width": {
                   "unit": "%",
                   "size": 44,
@@ -451,32 +443,24 @@
               },
               "elements": [
                 {
-                  "id": "a11ce09",
+                  "id": "a11ce08",
                   "elType": "widget",
                   "widgetType": "image",
                   "settings": {
                     "image": {
-                      "url": "https://returntoreal.page.gd/wp-content/uploads/2026/12/hero-cover.png",
-                      "id": 7
+                      "url": "https://returntoreal.page.gd/wp-content/uploads/2026/12/cover-green.png",
+                      "id": 30
                     },
                     "image_size": "full",
                     "width": {
                       "unit": "%",
-                      "size": 78,
+                      "size": 88,
                       "sizes": []
                     },
                     "width_mobile": {
                       "unit": "%",
-                      "size": 62,
+                      "size": 70,
                       "sizes": []
-                    },
-                    "image_box_shadow_box_shadow_type": "yes",
-                    "image_box_shadow_box_shadow": {
-                      "horizontal": 0,
-                      "vertical": 30,
-                      "blur": 60,
-                      "spread": -12,
-                      "color": "rgba(28,28,30,0.28)"
                     },
                     "align": "center"
                   },
@@ -491,7 +475,16 @@
           "elType": "widget",
           "widgetType": "html",
           "settings": {
-            "html": "<!--\n  Sign-up pop-up for the landing page (Elementor HTML widget).\n\n  Why custom: Elementor's free version has no Form widget and no Popup\n  builder (both are Pro). A native <dialog> is about 40 lines, accessible by\n  default (focus trap, Esc to close), and loads nothing extra.\n\n  Kit's own embedded form (form 10313409) renders inside #rl-form, so\n  submissions go straight to Kit. Tracking does not live here: Google Tag Manager\n  listens for the CRM's \"form submitted\" event (see gtm/).\n-->\n<dialog id=\"rl-signup\" aria-labelledby=\"rl-signup-title\">\n  <button type=\"button\" class=\"rl-close\" aria-label=\"Close\">&times;</button>\n  <p class=\"rl-eyebrow\">Free preview</p>\n  <h2 id=\"rl-signup-title\">Read Chapter 1 free</h2>\n  <p class=\"rl-lede\">Tell us where to send it. The chapter arrives in your inbox in a minute.</p>\n  <div id=\"rl-form\"><script async data-uid=\"18ea9e5cbd\" src=\"https://rl-intro-project.kit.com/18ea9e5cbd/index.js\"></script></div>\n  <p class=\"rl-fine\">No spam. Unsubscribe any time.</p>\n</dialog>\n\n<style>\n  #rl-signup {\n    width: min(440px, calc(100vw - 32px));\n    border: 0;\n    border-radius: 14px;\n    padding: 40px 36px 28px;\n    background: #FAF8F4;\n    color: #1C1C1E;\n    box-shadow: 0 30px 80px rgba(0, 0, 0, .25);\n    font-family: Inter, system-ui, sans-serif;\n  }\n  #rl-signup::backdrop { background: rgba(28, 28, 30, .55); backdrop-filter: blur(2px); }\n  #rl-signup .rl-close {\n    position: absolute; top: 12px; right: 14px;\n    border: 0; background: none; font-size: 28px; line-height: 1;\n    color: #6B6B6B; cursor: pointer; padding: 4px 8px;\n  }\n  #rl-signup .rl-close:hover { color: #1C1C1E; }\n  #rl-signup .rl-eyebrow {\n    margin: 0 0 8px; font-size: 12px; letter-spacing: .18em;\n    text-transform: uppercase; color: #967044;\n  }\n  #rl-signup h2 {\n    margin: 0 0 10px; font-family: \"Playfair Display\", Georgia, serif;\n    font-weight: 500; font-size: 32px; line-height: 1.15;\n  }\n  #rl-signup .rl-lede { margin: 0 0 22px; font-size: 15px; line-height: 1.55; color: #4A4A4A; }\n  /* Kit's inline form, restyled to match the page */\n  #rl-signup .formkit-form { max-width: none !important; background: transparent !important; border: 0 !important; }\n  #rl-signup .formkit-form [data-style=\"clean\"] { padding: 0 !important; }\n  #rl-signup .formkit-input { font-family: Inter, system-ui, sans-serif !important; border-radius: 8px !important; }\n  #rl-signup .formkit-submit { border-radius: 8px !important; font-family: Inter, system-ui, sans-serif !important; font-weight: 600 !important; }\n  #rl-signup .rl-fine { margin: 14px 0 0; font-size: 12px; color: #8C8C8C; text-align: center; }\n</style>\n\n<script>\n  (function () {\n    var dialog = document.getElementById('rl-signup');\n    if (!dialog) return;\n\n    function open(e) {\n      if (e) e.preventDefault();\n      if (typeof dialog.showModal === 'function') dialog.showModal();\n      else dialog.setAttribute('open', '');\n    }\n\n    // The Sign Up button has the CSS ID \"rl-signup-btn\" and links to #signup.\n    document.addEventListener('click', function (e) {\n      var trigger = e.target.closest('#rl-signup-btn, a[href=\"#signup\"]');\n      if (trigger) open(e);\n    });\n\n    dialog.querySelector('.rl-close').addEventListener('click', function () { dialog.close(); });\n\n    // Click on the dimmed backdrop closes the dialog.\n    dialog.addEventListener('click', function (e) {\n      if (e.target === dialog) dialog.close();\n    });\n\n    // Opening the page with #signup in the URL opens the form directly.\n    if (location.hash === '#signup') open();\n\n    // Kit sometimes shows its own window on top of the page: a spam check\n    // before saving the sign-up, or newsletter recommendations after it.\n    // A modal <dialog> always sits above everything else, so it would hide\n    // that window. Step aside while Kit's window is open, then come back so\n    // the visitor sees the success message.\n    var steppedAside = false;\n    function kitWindowShowing() {\n      // Kit hides its window with display:none instead of removing it.\n      var windows = document.querySelectorAll('body > .formkit-overlay');\n      for (var i = 0; i < windows.length; i++) {\n        if (getComputedStyle(windows[i]).display !== 'none') return true;\n      }\n      return false;\n    }\n    new MutationObserver(function () {\n      var showing = kitWindowShowing();\n      if (showing && dialog.open) {\n        steppedAside = true;\n        dialog.close();\n      } else if (!showing && steppedAside) {\n        steppedAside = false;\n        open();\n      }\n    }).observe(document.body, {\n      childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class']\n    });\n  })();\n</script>\n"
+            "html": "<!--\n  Sign-up pop-up for the landing page (Elementor HTML widget).\n\n  Why custom: Elementor's free version has no Form widget and no Popup\n  builder (both are Pro). A native <dialog> is about 40 lines, accessible by\n  default (focus trap, Esc to close), and loads nothing extra.\n\n  Kit's own embedded form (form 10313409) renders inside #rl-form, so\n  submissions go straight to Kit. Tracking does not live here: Google Tag Manager\n  listens for the CRM's \"form submitted\" event (see gtm/).\n-->\n<dialog id=\"rl-signup\" aria-labelledby=\"rl-signup-title\">\n  <button type=\"button\" class=\"rl-close\" aria-label=\"Close\">&times;</button>\n  <p class=\"rl-eyebrow\">Free preview</p>\n  <h2 id=\"rl-signup-title\">Read Chapter 1 free</h2>\n  <p class=\"rl-lede\">Tell us where to send it. The chapter arrives in your inbox in a minute.</p>\n  <div id=\"rl-form\"><script async data-uid=\"18ea9e5cbd\" src=\"https://rl-intro-project.kit.com/18ea9e5cbd/index.js\"></script></div>\n  <p class=\"rl-fine\">No spam. Unsubscribe any time.</p>\n</dialog>\n\n<style>\n  #rl-signup {\n    width: min(440px, calc(100vw - 32px));\n    border: 0;\n    border-radius: 6px;\n    padding: 44px 40px 30px;\n    background: #FAF8F4;\n    color: #1C1C1E;\n    box-shadow: 0 30px 80px rgba(0, 0, 0, .25);\n    font-family: Inter, system-ui, sans-serif;\n  }\n  #rl-signup::backdrop { background: rgba(28, 28, 30, .55); backdrop-filter: blur(2px); }\n  #rl-signup .rl-close {\n    position: absolute; top: 12px; right: 14px;\n    border: 0; background: none; font-size: 28px; line-height: 1;\n    color: #6B6B6B; cursor: pointer; padding: 4px 8px;\n  }\n  #rl-signup .rl-close:hover { color: #1C1C1E; }\n  #rl-signup .rl-eyebrow {\n    margin: 0 0 8px; font-size: 12px; letter-spacing: .18em;\n    text-transform: uppercase; color: #967044;\n  }\n  #rl-signup h2 {\n    margin: 0 0 10px; font-family: \"Playfair Display\", Georgia, serif;\n    font-weight: 500; font-size: 32px; line-height: 1.15;\n  }\n  #rl-signup .rl-lede { margin: 0 0 22px; font-size: 15px; line-height: 1.55; color: #4A4A4A; }\n  /* Kit's inline form, restyled to match the page */\n  #rl-signup .formkit-form { max-width: none !important; background: transparent !important; border: 0 !important; }\n  #rl-signup .formkit-form [data-style=\"clean\"] { padding: 0 !important; }\n  #rl-signup .formkit-input { font-family: Inter, system-ui, sans-serif !important; border-radius: 3px !important; }\n  #rl-signup .formkit-submit { border-radius: 3px !important; font-family: Inter, system-ui, sans-serif !important; font-weight: 600 !important;\n    background-color: #2E4A3D !important; }\n  #rl-signup .formkit-submit:hover { background-color: #1F3329 !important; }\n  #rl-signup .rl-fine { margin: 14px 0 0; font-size: 12px; color: #8C8C8C; text-align: center; }\n</style>\n\n<script>\n  (function () {\n    var dialog = document.getElementById('rl-signup');\n    if (!dialog) return;\n\n    function open(e) {\n      if (e) e.preventDefault();\n      if (typeof dialog.showModal === 'function') dialog.showModal();\n      else dialog.setAttribute('open', '');\n    }\n\n    // The Sign Up button has the CSS ID \"rl-signup-btn\" and links to #signup.\n    document.addEventListener('click', function (e) {\n      var trigger = e.target.closest('#rl-signup-btn, a[href=\"#signup\"]');\n      if (trigger) open(e);\n    });\n\n    dialog.querySelector('.rl-close').addEventListener('click', function () { dialog.close(); });\n\n    // Click on the dimmed backdrop closes the dialog.\n    dialog.addEventListener('click', function (e) {\n      if (e.target === dialog) dialog.close();\n    });\n\n    // Opening the page with #signup in the URL opens the form directly.\n    if (location.hash === '#signup') open();\n\n    // Kit sometimes shows its own window on top of the page: a spam check\n    // before saving the sign-up, or newsletter recommendations after it.\n    // A modal <dialog> always sits above everything else, so it would hide\n    // that window. Step aside while Kit's window is open, then come back so\n    // the visitor sees the success message.\n    var steppedAside = false;\n    function kitWindowShowing() {\n      // Kit hides its window with display:none instead of removing it.\n      var windows = document.querySelectorAll('body > .formkit-overlay');\n      for (var i = 0; i < windows.length; i++) {\n        if (getComputedStyle(windows[i]).display !== 'none') return true;\n      }\n      return false;\n    }\n    new MutationObserver(function () {\n      var showing = kitWindowShowing();\n      if (showing && dialog.open) {\n        steppedAside = true;\n        dialog.close();\n      } else if (!showing && steppedAside) {\n        steppedAside = false;\n        open();\n      }\n    }).observe(document.body, {\n      childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class']\n    });\n  })();\n</script>\n"
+          },
+          "elements": []
+        },
+        {
+          "id": "a11ce0f",
+          "elType": "widget",
+          "widgetType": "html",
+          "settings": {
+            "html": "<style>\n  .rl-hero h1 em { font-style: italic; color: #2E4A3D; }\n  .rl-eyebrow .elementor-heading-title { display: inline-flex; align-items: center; gap: 14px; }\n  .rl-eyebrow .elementor-heading-title::before { content: \"\"; width: 32px; height: 1px; background: #967044; }\n  .rl-cover-col { position: relative; }\n  .rl-cover-col::before, .rl-cover-col::after { content: \"\"; position: absolute; top: 50%; left: 50%; border-radius: 50%; pointer-events: none; }\n  .rl-cover-col::before { width: min(500px, 96%); aspect-ratio: 1; transform: translate(-50%, -50%);\n    background: radial-gradient(circle, rgba(220,230,219,.85) 0%, rgba(220,230,219,0) 68%); }\n  .rl-cover-col::after { width: min(460px, 90%); aspect-ratio: 1; transform: translate(-50%, -50%);\n    border: 1px solid rgba(201,164,106,.6); outline: 1px solid rgba(201,164,106,.28); outline-offset: 14px; }\n  .rl-cover-col > * { position: relative; z-index: 1; }\n  .rl-hero .elementor-widget-image img { filter: drop-shadow(0 34px 40px rgba(28,28,30,.20)) drop-shadow(0 6px 10px rgba(28,28,30,.10)); }\n  .rl-hero { border-top: 4px solid #2E4A3D; box-shadow: inset 0 1px 0 rgba(201,164,106,.9), inset 0 3px 0 rgba(201,164,106,0), inset 0 4px 0 rgba(201,164,106,.35); }\n  .rl-hero { background: linear-gradient(90deg, rgba(0,0,0,0) calc(50% - 611px), rgba(150,112,68,.16) calc(50% - 611px), rgba(150,112,68,.16) calc(50% - 610px),\n      rgba(0,0,0,0) calc(50% - 610px), rgba(0,0,0,0) calc(50% + 610px), rgba(150,112,68,.16) calc(50% + 610px), rgba(150,112,68,.16) calc(50% + 611px), rgba(0,0,0,0) calc(50% + 611px)),\n    url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 120 C240 70 430 160 720 118 S1190 60 1440 104 L1440 200 L0 200Z' fill='%23E6EDE5'/%3E%3Cpath d='M0 160 C300 118 540 190 880 152 S1270 128 1440 150 L1440 200 L0 200Z' fill='%23DCE6DB'/%3E%3C/svg%3E\") bottom center / 100% 170px no-repeat,\n    radial-gradient(70% 80% at 78% 42%, #E8EFE6 0%, rgba(250,248,244,0) 62%), #FAF8F4 !important; }\n  @media (max-width: 767px) {\n    /* Phones: headline and buttons first, a smaller cover after them. */\n    .rl-hero h1 { letter-spacing: -0.5px; }\n    .rl-hero .elementor-widget-image img { max-width: 240px; }\n    .rl-hero { background-size: auto, 100% 90px, auto, auto !important; }\n    .rl-hero .elementor-button { width: 100%; min-width: 0; justify-content: center; padding: 17px 14px; white-space: nowrap; }\n    .rl-cover-col::before { width: 320px; }\n    .rl-cover-col::after { width: 290px; }\n  }\n</style>"
           },
           "elements": []
         }
@@ -504,6 +497,6 @@
     "background_color": "#FAF8F4"
   },
   "version": "0.4",
-  "title": "RL Landing Hero (above the fold)",
+  "title": "RL Landing Page (above the fold)",
   "type": "page"
 }

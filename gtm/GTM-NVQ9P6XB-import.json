@@ -86,6 +86,21 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
+                    "value": "button_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Click ID}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
                     "value": "funnel_step"
                   },
                   {
@@ -139,6 +154,21 @@
                     "type": "TEMPLATE",
                     "key": "parameterValue",
                     "value": "{{Click Text}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "button_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Click ID}}"
                   }
                 ]
               },
@@ -288,11 +318,11 @@
     "trigger": [
       {
         "triggerId": "10",
-        "name": "Click - Buy button",
+        "name": "Click - any Buy button (ID starts with rl-buy-btn)",
         "type": "LINK_CLICK",
         "filter": [
           {
-            "type": "EQUALS",
+            "type": "STARTS_WITH",
             "parameter": [
               {
                 "type": "TEMPLATE",
@@ -322,11 +352,11 @@
       },
       {
         "triggerId": "11",
-        "name": "Click - Sign Up button",
+        "name": "Click - any Sign Up button (ID starts with rl-signup-btn)",
         "type": "LINK_CLICK",
         "filter": [
           {
-            "type": "EQUALS",
+            "type": "STARTS_WITH",
             "parameter": [
               {
                 "type": "TEMPLATE",
