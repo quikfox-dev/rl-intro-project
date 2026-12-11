@@ -11,6 +11,8 @@ What the container does on the WordPress landing page:
   * sign_up       when the CRM confirms the form was actually submitted
   * Passes the visitor's GA4 IDs to Shopify on the Buy link (see
     wordpress/gtm-buy-link-decorator.html)
+  * Shows a Chapter 1 download button once the sign-up is confirmed (see
+    wordpress/gtm-signup-download.html)
 """
 import json
 from pathlib import Path
@@ -19,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "gtm" / "GTM-NVQ9P6XB-import.json"
 DECORATOR = (ROOT / "wordpress" / "gtm-buy-link-decorator.html").read_text(encoding="utf-8")
 SIGNUP_LISTENER = (ROOT / "wordpress" / "gtm-signup-listener.html").read_text(encoding="utf-8")
+SIGNUP_DOWNLOAD = (ROOT / "wordpress" / "gtm-signup-download.html").read_text(encoding="utf-8")
 
 MEASUREMENT_ID = "G-J3431BEJ0N"
 ALL_PAGES = "2147479553"
@@ -153,6 +156,14 @@ tags = [
         "type": "html",
         "parameter": [t("html", SIGNUP_LISTENER), b("supportDocumentWrite", False)],
         "firingTriggerId": [ALL_PAGES],
+        "tagFiringOption": "ONCE_PER_LOAD",
+    },
+    {
+        "tagId": "7",
+        "name": "Custom HTML - Sign-up success shows Chapter 1 download",
+        "type": "html",
+        "parameter": [t("html", SIGNUP_DOWNLOAD), b("supportDocumentWrite", False)],
+        "firingTriggerId": ["12"],
         "tagFiringOption": "ONCE_PER_LOAD",
     },
 ]

@@ -3,7 +3,8 @@
 #
 # GA4 access is keyless: Workload Identity Federation (scripts/setup_gcp_wif.sh).
 # Secrets (Settings > Secrets and variables > Actions):
-#   SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, KIT_API_KEY, ANTHROPIC_API_KEY (optional)
+#   SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, KIT_API_KEY, GA4_API_SECRET,
+#   ANTHROPIC_API_KEY (optional)
 # Variables:
 #   GA4_PROPERTY_ID, SHOPIFY_STORE, KIT_FORM_ID, GCP_WIF_PROVIDER, GCP_SERVICE_ACCOUNT
 name: Refresh dashboard
@@ -43,6 +44,16 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
 
+      - name: Send accepted upsells to GA4
+        env:
+          GA4_MEASUREMENT_ID: G-J3431BEJ0N
+          GA4_API_SECRET: ${{ secrets.GA4_API_SECRET }}
+          SHOPIFY_STORE: ${{ vars.SHOPIFY_STORE }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          START_DATE: "2026-12-09"
+        run: python scripts/send_upsells_to_ga4.py
+
       - name: Fetch numbers
         env:
           GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
@@ -59,7 +70,7 @@ jobs:
         run: |
           git config user.name "dashboard-bot"
           git config user.email "dashboard-bot@users.noreply.github.com"
-          git add dashboard/data.js
+          git add dashboard/data.js dashboard/upsells_sent.json
           git diff --cached --quiet || git commit -m "Refresh dashboard data"
           git push
 

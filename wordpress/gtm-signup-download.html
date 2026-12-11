@@ -1,0 +1,25 @@
+<script>
+/*
+ * GTM Custom HTML tag: "Sign-up success - show Chapter 1 download"
+ * Fires on: Event - signup_submitted (CRM confirmed)
+ *
+ * Once Kit confirms the sign-up, the pop-up offers the chapter straight away,
+ * so the reader doesn't have to wait for the email.
+ */
+(function () {
+  var dialog = document.getElementById('rl-signup');
+  if (!dialog || dialog.querySelector('.rl-download')) return;
+
+  var link = document.createElement('a');
+  link.className = 'rl-download';
+  link.href = 'https://returntoreal.page.gd/wp-content/uploads/2026/12/chapter-1-free.pdf';
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = 'Download Chapter 1 (PDF)';
+  link.style.cssText = 'display:block;margin:16px 0 0;padding:14px 18px;border-radius:3px;background:#2E4A3D;' +
+    'color:#FAF8F4;text-align:center;text-decoration:none;font:600 15px/1.2 Inter,system-ui,sans-serif;';
+
+  var form = document.getElementById('rl-form');
+  (form || dialog).insertAdjacentElement(form ? 'afterend' : 'beforeend', link);
+})();
+</script>

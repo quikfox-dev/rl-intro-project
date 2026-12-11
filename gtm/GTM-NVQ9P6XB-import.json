@@ -313,6 +313,27 @@
           "2147479553"
         ],
         "tagFiringOption": "ONCE_PER_LOAD"
+      },
+      {
+        "tagId": "7",
+        "name": "Custom HTML - Sign-up success shows Chapter 1 download",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>\n/*\n * GTM Custom HTML tag: \"Sign-up success - show Chapter 1 download\"\n * Fires on: Event - signup_submitted (CRM confirmed)\n *\n * Once Kit confirms the sign-up, the pop-up offers the chapter straight away,\n * so the reader doesn't have to wait for the email.\n */\n(function () {\n  var dialog = document.getElementById('rl-signup');\n  if (!dialog || dialog.querySelector('.rl-download')) return;\n\n  var link = document.createElement('a');\n  link.className = 'rl-download';\n  link.href = 'https://returntoreal.page.gd/wp-content/uploads/2026/12/chapter-1-free.pdf';\n  link.target = '_blank';\n  link.rel = 'noopener';\n  link.textContent = 'Download Chapter 1 (PDF)';\n  link.style.cssText = 'display:block;margin:16px 0 0;padding:14px 18px;border-radius:3px;background:#2E4A3D;' +\n    'color:#FAF8F4;text-align:center;text-decoration:none;font:600 15px/1.2 Inter,system-ui,sans-serif;';\n\n  var form = document.getElementById('rl-form');\n  (form || dialog).insertAdjacentElement(form ? 'afterend' : 'beforeend', link);\n})();\n</script>\n"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "firingTriggerId": [
+          "12"
+        ],
+        "tagFiringOption": "ONCE_PER_LOAD"
       }
     ],
     "trigger": [
