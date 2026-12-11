@@ -1,15 +1,15 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-10T16:04:22+00:00",
+  "generated_at": "2026-12-11T04:02:41+00:00",
   "period": {
     "start": "2026-12-09",
-    "end": "2026-12-10"
+    "end": "2026-12-11"
   },
   "ga4": {
     "connected": true,
     "events": {
       "page_view": {
-        "events": 12,
-        "users": 2
+        "events": 24,
+        "users": 3
       },
       "buy_click": {
         "events": 3,
@@ -24,12 +24,12 @@ window.DASHBOARD_DATA = {
         "users": 1
       },
       "signup_click": {
-        "events": 1,
+        "events": 3,
         "users": 1
       },
       "sign_up": {
-        "events": 0,
-        "users": 0
+        "events": 1,
+        "users": 1
       }
     },
     "purchase_revenue": 24.99,
@@ -37,7 +37,7 @@ window.DASHBOARD_DATA = {
     "health": [
       {
         "event": "page_view",
-        "last_seen": "2026-12-09",
+        "last_seen": "2026-12-10",
         "status": "ok"
       },
       {
@@ -57,13 +57,13 @@ window.DASHBOARD_DATA = {
       },
       {
         "event": "signup_click",
-        "last_seen": "2026-12-09",
+        "last_seen": "2026-12-10",
         "status": "ok"
       },
       {
         "event": "sign_up",
-        "last_seen": null,
-        "status": "check"
+        "last_seen": "2026-12-10",
+        "status": "ok"
       }
     ]
   },
@@ -108,7 +108,7 @@ window.DASHBOARD_DATA = {
     ]
   },
   "summary": {
-    "text": "3 Buy clicks led to 1 order. 1 Sign Up click led to 2 completed sign-ups.",
+    "text": "3 Buy clicks led to 1 order. 3 Sign Up clicks led to 2 completed sign-ups.",
     "source": "template"
   }
 };
