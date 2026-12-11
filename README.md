@@ -8,7 +8,7 @@ GA4 tracking from click to purchase → a one-page dashboard.**
 
 | Piece | Where it lives |
 |---|---|
-| Landing page (above the fold, Elementor) | https://rl-intro-project.s3-tastewp.com/return-to-real/ |
+| Landing page (above the fold, Elementor) | https://returntoreal.page.gd/ |
 | Shopify dev store | https://rl-intro-project.myshopify.com (storefront password: `returntoreal`) |
 | Dashboard | GitHub Pages for this repo (see the handover note) |
 | GA4 property | `G-J3431BEJ0N` |
@@ -46,6 +46,7 @@ GA4 + Shopify + Kit APIs ─► scripts/fetch_metrics.py ─► dashboard/ (dail
 | `scripts/fetch_metrics.py` | Pulls GA4, Shopify and Kit numbers, checks they agree, and writes an optional plain-English summary with the Claude API. |
 | `scripts/setup_gcp_wif.sh` | One-time Google Cloud setup so GitHub Actions reads GA4 with no key file (Workload Identity Federation). |
 | `.github/workflows/refresh-dashboard.yml` | Runs the fetch every morning and redeploys the dashboard to GitHub Pages. |
+| `scripts/setup_wordpress.php` | Rebuilds the landing page on any WordPress with one command: `wp eval-file scripts/setup_wordpress.php`. Imports the cover and PDF, builds the page from the Elementor template, makes it the homepage and connects GTM. |
 | `scripts/make_assets.py` | Generates the placeholder covers and PDFs in `assets/`. |
 | `docs/build-log.md` | Running notes kept while building: IDs, decisions, what changed. |
 

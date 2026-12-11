@@ -15,8 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "wordpress" / "elementor-landing-hero.json"
 MODAL = (ROOT / "wordpress" / "signup-modal.html").read_text(encoding="utf-8")
 
-SITE = "https://rl-intro-project.s3-tastewp.com"
-COVER = {"url": f"{SITE}/wp-content/uploads/2026/12/hero-cover.png", "id": 8}
+# The live WordPress site and the media ID of the cover image there.
+SITE = "https://returntoreal.page.gd"
+COVER = {"url": f"{SITE}/wp-content/uploads/2026/12/hero-cover.png", "id": 7}
 BUY_URL = (
     "https://rl-intro-project.myshopify.com/cart/58541535035735:1"
     "?attributes[landing_source]=wp_landing_hero"

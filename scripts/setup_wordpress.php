@@ -21,7 +21,7 @@ require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 
 const RL_RAW = 'https://raw.githubusercontent.com/quikfox-dev/rl-intro-project/main/';
-const RL_TEMPLATE_COVER = 'https://rl-intro-project.s3-tastewp.com/wp-content/uploads/2026/12/hero-cover.png';
+const RL_TEMPLATE_COVER = 'https://returntoreal.page.gd/wp-content/uploads/2026/12/hero-cover.png';
 const RL_GTM_ID = 'GTM-NVQ9P6XB';
 
 /** Returns the attachment ID for a repo file, importing it only once. */
