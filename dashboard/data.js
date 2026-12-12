@@ -1,68 +1,68 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-11T21:15:13+00:00",
+  "generated_at": "2026-12-12T03:54:49+00:00",
   "period": {
     "start": "2026-12-09",
-    "end": "2026-12-11"
+    "end": "2026-12-12"
   },
   "ga4": {
     "connected": true,
     "events": {
       "page_view": {
-        "events": 24,
-        "users": 3
+        "events": 101,
+        "users": 9
       },
       "buy_click": {
-        "events": 3,
-        "users": 1
+        "events": 14,
+        "users": 5
       },
       "begin_checkout": {
-        "events": 3,
-        "users": 1
+        "events": 8,
+        "users": 4
       },
       "purchase": {
-        "events": 1,
-        "users": 1
+        "events": 7,
+        "users": 3
       },
       "signup_click": {
-        "events": 3,
-        "users": 1
+        "events": 14,
+        "users": 4
       },
       "sign_up": {
-        "events": 1,
-        "users": 1
+        "events": 5,
+        "users": 3
       }
     },
-    "purchase_revenue": 24.99,
-    "transactions": 1,
+    "purchase_revenue": 142.97,
+    "transactions": 7,
     "health": [
       {
         "event": "page_view",
-        "last_seen": "2026-12-10",
+        "last_seen": "2026-12-11",
         "status": "ok"
       },
       {
         "event": "buy_click",
-        "last_seen": "2026-12-09",
+        "last_seen": "2026-12-11",
         "status": "ok"
       },
       {
         "event": "begin_checkout",
-        "last_seen": "2026-12-09",
+        "last_seen": "2026-12-11",
         "status": "ok"
       },
       {
         "event": "purchase",
-        "last_seen": "2026-12-09",
+        "last_seen": "2026-12-11",
         "status": "ok"
       },
       {
         "event": "signup_click",
-        "last_seen": "2026-12-10",
+        "last_seen": "2026-12-11",
         "status": "ok"
       },
       {
         "event": "sign_up",
-        "last_seen": "2026-12-10",
+        "last_seen": "2026-12-11",
         "status": "ok"
       }
     ]
@@ -163,7 +163,7 @@ window.DASHBOARD_DATA = {
     ]
   },
   "summary": {
-    "text": "3 Buy clicks led to 4 orders. 3 Sign Up clicks led to 6 completed sign-ups. GA4 recorded 1 purchase but Shopify has 4 orders, so check the pixel.",
+    "text": "14 Buy clicks led to 4 orders. 14 Sign Up clicks led to 6 completed sign-ups. GA4 recorded 7 purchases but Shopify has 4 orders, so check the pixel.",
     "source": "template"
   }
 };
