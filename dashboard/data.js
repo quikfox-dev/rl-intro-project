@@ -1,15 +1,15 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-12T03:54:49+00:00",
+  "generated_at": "2026-12-13T02:32:02+00:00",
   "period": {
     "start": "2026-12-09",
-    "end": "2026-12-12"
+    "end": "2026-12-13"
   },
   "ga4": {
     "connected": true,
     "events": {
       "page_view": {
-        "events": 101,
-        "users": 9
+        "events": 102,
+        "users": 10
       },
       "buy_click": {
         "events": 14,
@@ -37,7 +37,7 @@ window.DASHBOARD_DATA = {
     "health": [
       {
         "event": "page_view",
-        "last_seen": "2026-12-11",
+        "last_seen": "2026-12-12",
         "status": "ok"
       },
       {
