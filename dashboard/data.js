@@ -1,8 +1,8 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-13T02:32:02+00:00",
+  "generated_at": "2026-12-14T02:18:11+00:00",
   "period": {
     "start": "2026-12-09",
-    "end": "2026-12-13"
+    "end": "2026-12-14"
   },
   "ga4": {
     "connected": true,
@@ -43,27 +43,27 @@ window.DASHBOARD_DATA = {
       {
         "event": "buy_click",
         "last_seen": "2026-12-11",
-        "status": "ok"
+        "status": "check"
       },
       {
         "event": "begin_checkout",
         "last_seen": "2026-12-11",
-        "status": "ok"
+        "status": "quiet"
       },
       {
         "event": "purchase",
         "last_seen": "2026-12-11",
-        "status": "ok"
+        "status": "quiet"
       },
       {
         "event": "signup_click",
         "last_seen": "2026-12-11",
-        "status": "ok"
+        "status": "check"
       },
       {
         "event": "sign_up",
         "last_seen": "2026-12-11",
-        "status": "ok"
+        "status": "quiet"
       }
     ]
   },
