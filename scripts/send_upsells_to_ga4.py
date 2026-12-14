@@ -25,9 +25,8 @@ import json
 import os
 from pathlib import Path
 
-import requests
 
-from fetch_metrics import ORDERS_QUERY, PAPERBACK, UPSELLS, date_range, shopify_token
+from fetch_metrics import HTTP, ORDERS_QUERY, PAPERBACK, UPSELLS, date_range, shopify_token
 
 ROOT = Path(__file__).resolve().parent.parent
 SENT = ROOT / "dashboard" / "upsells_sent.json"
@@ -45,7 +44,7 @@ def main() -> None:
         return
 
     start, end = date_range()
-    r = requests.post(
+    r = HTTP.post(
         f"https://{store}/admin/api/2026-10/graphql.json",
         headers={"X-Shopify-Access-Token": token, "Content-Type": "application/json"},
         json={"query": ORDERS_QUERY, "variables": {"q": f"created_at:>={start} created_at:<={end}T23:59:59"}},
@@ -90,7 +89,7 @@ def main() -> None:
         if now - created < MAX_BACKDATE:
             body["timestamp_micros"] = int(created.timestamp() * 1_000_000)
 
-        resp = requests.post(MP_URL, params={"measurement_id": measurement_id, "api_secret": api_secret},
+        resp = HTTP.post(MP_URL, params={"measurement_id": measurement_id, "api_secret": api_secret},
                              json=body, timeout=30)
         resp.raise_for_status()
         sent.add(o["name"])

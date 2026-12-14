@@ -45,6 +45,7 @@ jobs:
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
 
       - name: Send accepted upsells to GA4
+        continue-on-error: true   # a Shopify hiccup must not stop the dashboard refresh
         env:
           GA4_MEASUREMENT_ID: G-J3431BEJ0N
           GA4_API_SECRET: ${{ secrets.GA4_API_SECRET }}
@@ -78,4 +79,12 @@ jobs:
         with:
           path: dashboard
 
-      - uses: actions/deploy-pages@v4
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

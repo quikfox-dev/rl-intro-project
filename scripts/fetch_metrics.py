@@ -31,9 +31,18 @@ import os
 from pathlib import Path
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dashboard" / "data.js"
+
+# Shopify, Kit and GA4 now and then answer with a short-lived 5xx or 429.
+# Retry those a few times before treating the source as down.
+HTTP = requests.Session()
+HTTP.mount("https://", HTTPAdapter(max_retries=Retry(
+    total=4, backoff_factor=3, status_forcelist=[429, 500, 502, 503, 504, 520, 522, 524],
+    allowed_methods=None, raise_on_status=False)))
 
 FUNNEL_EVENTS = ["page_view", "buy_click", "begin_checkout", "purchase", "signup_click", "sign_up"]
 PAPERBACK = "gid://shopify/ProductVariant/58541535035735"
@@ -187,7 +196,7 @@ def shopify_token(store: str) -> str | None:
     cid, secret = os.getenv("SHOPIFY_CLIENT_ID"), os.getenv("SHOPIFY_CLIENT_SECRET")
     if not (cid and secret):
         return None
-    r = requests.post(
+    r = HTTP.post(
         f"https://{store}/admin/oauth/access_token",
         data={"grant_type": "client_credentials", "client_id": cid, "client_secret": secret},
         timeout=30,
@@ -202,7 +211,7 @@ def fetch_shopify(start: str, end: str) -> dict:
     if not (store and token):
         return {"connected": False}
 
-    r = requests.post(
+    r = HTTP.post(
         f"https://{store}/admin/api/2026-10/graphql.json",
         headers={"X-Shopify-Access-Token": token, "Content-Type": "application/json"},
         json={"query": ORDERS_QUERY, "variables": {"q": f"created_at:>={start} created_at:<={end}T23:59:59"}},
@@ -254,7 +263,7 @@ def fetch_crm(start: str, end: str) -> dict:
         return {"connected": False, "provider": "Kit"}
 
     def subscribers(**params) -> dict:
-        r = requests.get(
+        r = HTTP.get(
             f"https://api.kit.com/v4/forms/{form_id}/subscribers",
             headers={"X-Kit-Api-Key": key, "Accept": "application/json"},
             params={"status": "all", "include_total_count": "true", **params},
