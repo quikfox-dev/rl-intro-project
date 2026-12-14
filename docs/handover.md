@@ -14,6 +14,11 @@ you should be able to click through it exactly as a visitor would.
 - Dashboard: https://quikfox-dev.github.io/rl-intro-project/
 - GitHub: https://github.com/quikfox-dev/rl-intro-project
 
+If you'd like to try a purchase yourself - the store runs Shopify's test
+gateway, so no real payment is taken. Use card number `1`, any future expiry
+date (e.g. 12/30) and any 3-digit security code, then accept or decline the
+workbook offer on the next page.
+
 ## Screenshots
 
 **Shopify test order.** This is order #1004, paid with the test gateway - the
