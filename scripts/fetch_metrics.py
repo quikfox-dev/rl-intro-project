@@ -106,6 +106,23 @@ def fetch_ga4(start: str, end: str) -> dict:
     ))
     rev = revenue.rows[0].metric_values if revenue.rows else None
 
+    # Upsells reach GA4 as their own purchase event (transaction ID ending in
+    # "-upsell", see send_upsells_to_ga4.py). Their revenue counts, but they are
+    # not extra orders, so take them out of the order and purchase-event counts.
+    upsells = client.run_report(RunReportRequest(
+        property=f"properties/{prop}",
+        date_ranges=[DateRange(start_date=start, end_date=end)],
+        dimensions=[Dimension(name="transactionId")],
+        metrics=[Metric(name="eventCount")],
+        dimension_filter=FilterExpression(filter=Filter(
+            field_name="transactionId",
+            string_filter=Filter.StringFilter(match_type=Filter.StringFilter.MatchType.ENDS_WITH, value="-upsell"),
+        )),
+    ))
+    upsell_orders = len(upsells.rows)
+    upsell_events = sum(int(r.metric_values[0].value) for r in upsells.rows)
+    counts["purchase"]["events"] = max(0, counts["purchase"]["events"] - upsell_events)
+
     # Tracking health: the last day each event arrived, over the 14 days to END_DATE.
     by_day = client.run_report(RunReportRequest(
         property=f"properties/{prop}",
@@ -131,7 +148,8 @@ def fetch_ga4(start: str, end: str) -> dict:
         "connected": True,
         "events": counts,
         "purchase_revenue": float(rev[0].value) if rev else 0.0,
-        "transactions": int(rev[1].value) if rev else 0,
+        "transactions": max(0, (int(rev[1].value) if rev else 0) - upsell_orders),
+        "upsell_transactions": upsell_orders,
         "health": tracking_health(last_seen, end),
     }
 
