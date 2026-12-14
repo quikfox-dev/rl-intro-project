@@ -138,29 +138,30 @@ order is sent only once - the transaction ID is the order number plus
 It runs daily simply because that needs no server. If you'd like it in real
 time, the same logic moves over to a Shopify webhook or Shopify Flow.
 
-## Why the dashboard refreshes on a schedule
+## How the dashboard is built - frontend plus a scheduled job
 
-You might wonder why the dashboard doesn't just pull fresh numbers every time
-someone opens it. I set it up this way on purpose:
+A backend that reads Shopify, Kit and GA4 live whenever someone opens the
+dashboard would be a perfectly good way to do this. For this project, though,
+I deliberately kept it frontend only: the dashboard is a static page, and a
+scheduled job collects the numbers from all three platforms and hands them to
+it. My reasons:
 
-- **The keys stay private.** Reading Shopify orders, Kit subscribers and GA4
-  reports needs secret keys. The dashboard is a public page, so anything the
-  browser uses would be visible to anyone who opens it. Instead, the keys stay
-  in GitHub's encrypted secrets, and the page only ever sees the finished
-  numbers.
-- **The browser can't call these APIs anyway.** Shopify's Admin API blocks
-  calls from web pages, and GA4's reporting needs a Google service account
-  login. Reading on load would mean building and hosting a separate server.
-- **GA4 isn't live either.** Its reports take up to a day to settle, so
-  re-reading on every page load would mostly fetch the same half-processed
-  numbers, just slower.
-- **It's fast, free and sturdy.** The page is a plain file that loads instantly,
-  costs nothing to host, and keeps working even if Shopify or Kit has a hiccup.
+- **The keys stay private without a server.** Reading Shopify orders, Kit
+  subscribers and GA4 reports needs secret keys, and a static page can't hold
+  them safely. The job keeps them in GitHub's encrypted secrets, and the page
+  only ever sees the finished numbers.
+- **Nothing to host or maintain.** No server, no database, no hosting bill. The
+  job runs on GitHub Actions and the page is served by GitHub Pages, both free.
+- **GA4 isn't live anyway.** Its reports take up to a day to settle, so reading
+  them on every page load would mostly fetch the same half-processed numbers.
+- **Fast and sturdy.** The page loads instantly and keeps working even if
+  Shopify or Kit has a hiccup at that moment.
 
-So a GitHub job refreshes it every day at 13:00 EET (06:00 ET), and it can be
-run any time from the repo's Actions tab. If you'd like it fresher, it's one
-line to make it hourly, and for truly live numbers I'd add a small serverless
-function that keeps the keys on the server side.
+The job runs every day at 13:00 EET (06:00 ET), and it can be run any time from
+the repo's Actions tab. If you'd like fresher numbers, it's one line to make it
+hourly. And if you'd rather have it live on load, I'd add a small backend (for
+example a serverless function) that holds the keys and caches the results for
+a few minutes - the dashboard page itself wouldn't need to change much.
 
 ## What didn't work
 
