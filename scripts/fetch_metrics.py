@@ -174,12 +174,15 @@ def tracking_health(last_seen: dict[str, str], end: str, grace_days: int = 3) ->
     """
     cutoff = (dt.date.fromisoformat(end) - dt.timedelta(days=grace_days)).isoformat()
     recent = lambda name: last_seen.get(name, "") > cutoff  # noqa: E731
+    # GA4 processes the current day in pieces, so a step seen only today may
+    # still be waiting for the next one. Judge the step before on settled days.
+    settled = lambda name: cutoff < last_seen.get(name, "") < end  # noqa: E731
     out = []
     for name in FUNNEL_EVENTS:
         before = UPSTREAM.get(name)
         if recent(name):
             status = "ok"
-        elif before and recent(before):
+        elif before and settled(before):
             status = "check"
         else:
             status = "quiet"
@@ -363,7 +366,8 @@ def template_summary(data: dict) -> str:
         signups = crm["signups_in_period"] if crm.get("connected") else n("sign_up")
         parts.append(f'{plural(n("signup_click"), "Sign Up click")} led to {plural(signups, "completed sign-up")}.')
         if shop.get("connected") and shop["orders"] != n("purchase"):
-            parts.append(f'GA4 recorded {plural(n("purchase"), "purchase")} but Shopify has {plural(shop["orders"], "order")}, so check the pixel.')
+            parts.append(f'GA4 shows {plural(n("purchase"), "purchase")} and Shopify {plural(shop["orders"], "order")}; '
+                         'GA4 can take up to a day to catch up.')
     else:
         if shop.get("connected"):
             parts.append(f'Shopify has {plural(shop["orders"], "order")} worth ${shop["revenue"]:.2f}.')
