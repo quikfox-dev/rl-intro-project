@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-14T14:17:51+00:00",
+  "generated_at": "2026-12-14T14:20:31+00:00",
   "period": {
     "start": "2026-12-09",
     "end": "2026-12-14"
@@ -49,7 +49,7 @@ window.DASHBOARD_DATA = {
       {
         "event": "begin_checkout",
         "last_seen": "2026-12-11",
-        "status": "check"
+        "status": "quiet"
       },
       {
         "event": "purchase",
@@ -64,7 +64,7 @@ window.DASHBOARD_DATA = {
       {
         "event": "sign_up",
         "last_seen": "2026-12-11",
-        "status": "check"
+        "status": "quiet"
       }
     ]
   },
@@ -201,7 +201,7 @@ window.DASHBOARD_DATA = {
     ]
   },
   "summary": {
-    "text": "15 Buy clicks led to 6 orders. 16 Sign Up clicks led to 9 completed sign-ups. GA4 recorded 3 purchases but Shopify has 6 orders, so check the pixel.",
+    "text": "15 Buy clicks led to 6 orders. 16 Sign Up clicks led to 9 completed sign-ups. GA4 shows 3 purchases and Shopify 6 orders; GA4 can take up to a day to catch up.",
     "source": "template"
   }
 };
