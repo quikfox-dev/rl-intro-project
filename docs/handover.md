@@ -138,6 +138,30 @@ order is sent only once - the transaction ID is the order number plus
 It runs daily simply because that needs no server. If you'd like it in real
 time, the same logic moves over to a Shopify webhook or Shopify Flow.
 
+## Why the dashboard refreshes on a schedule
+
+You might wonder why the dashboard doesn't just pull fresh numbers every time
+someone opens it. I set it up this way on purpose:
+
+- **The keys stay private.** Reading Shopify orders, Kit subscribers and GA4
+  reports needs secret keys. The dashboard is a public page, so anything the
+  browser uses would be visible to anyone who opens it. Instead, the keys stay
+  in GitHub's encrypted secrets, and the page only ever sees the finished
+  numbers.
+- **The browser can't call these APIs anyway.** Shopify's Admin API blocks
+  calls from web pages, and GA4's reporting needs a Google service account
+  login. Reading on load would mean building and hosting a separate server.
+- **GA4 isn't live either.** Its reports take up to a day to settle, so
+  re-reading on every page load would mostly fetch the same half-processed
+  numbers, just slower.
+- **It's fast, free and sturdy.** The page is a plain file that loads instantly,
+  costs nothing to host, and keeps working even if Shopify or Kit has a hiccup.
+
+So a GitHub job refreshes it every day at 13:00 EET (06:00 ET), and it can be
+run any time from the repo's Actions tab. If you'd like it fresher, it's one
+line to make it hourly, and for truly live numbers I'd add a small serverless
+function that keeps the keys on the server side.
+
 ## What didn't work
 
 - AfterSell wants a paid plan even on a dev store, so I went with Kaching
