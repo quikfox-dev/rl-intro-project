@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-14T14:15:26+00:00",
+  "generated_at": "2026-12-14T14:17:51+00:00",
   "period": {
     "start": "2026-12-09",
     "end": "2026-12-14"
@@ -20,7 +20,7 @@ window.DASHBOARD_DATA = {
         "users": 4
       },
       "purchase": {
-        "events": 7,
+        "events": 3,
         "users": 3
       },
       "signup_click": {
@@ -33,7 +33,8 @@ window.DASHBOARD_DATA = {
       }
     },
     "purchase_revenue": 142.97,
-    "transactions": 7,
+    "transactions": 3,
+    "upsell_transactions": 4,
     "health": [
       {
         "event": "page_view",
@@ -200,7 +201,7 @@ window.DASHBOARD_DATA = {
     ]
   },
   "summary": {
-    "text": "15 Buy clicks led to 6 orders. 16 Sign Up clicks led to 9 completed sign-ups. GA4 recorded 7 purchases but Shopify has 6 orders, so check the pixel.",
+    "text": "15 Buy clicks led to 6 orders. 16 Sign Up clicks led to 9 completed sign-ups. GA4 recorded 3 purchases but Shopify has 6 orders, so check the pixel.",
     "source": "template"
   }
 };
