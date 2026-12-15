@@ -1,40 +1,40 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-14T14:20:31+00:00",
+  "generated_at": "2026-12-15T08:11:18+00:00",
   "period": {
     "start": "2026-12-09",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
   },
   "ga4": {
     "connected": true,
     "events": {
       "page_view": {
-        "events": 106,
-        "users": 13
+        "events": 139,
+        "users": 18
       },
       "buy_click": {
-        "events": 15,
-        "users": 6
+        "events": 23,
+        "users": 7
       },
       "begin_checkout": {
-        "events": 8,
-        "users": 4
-      },
-      "purchase": {
-        "events": 3,
-        "users": 3
-      },
-      "signup_click": {
-        "events": 16,
+        "events": 13,
         "users": 6
       },
-      "sign_up": {
+      "purchase": {
         "events": 5,
-        "users": 3
+        "users": 4
+      },
+      "signup_click": {
+        "events": 21,
+        "users": 7
+      },
+      "sign_up": {
+        "events": 9,
+        "users": 5
       }
     },
-    "purchase_revenue": 142.97,
-    "transactions": 3,
-    "upsell_transactions": 4,
+    "purchase_revenue": 226.95,
+    "transactions": 5,
+    "upsell_transactions": 6,
     "health": [
       {
         "event": "page_view",
@@ -48,13 +48,13 @@ window.DASHBOARD_DATA = {
       },
       {
         "event": "begin_checkout",
-        "last_seen": "2026-12-11",
-        "status": "quiet"
+        "last_seen": "2026-12-14",
+        "status": "ok"
       },
       {
         "event": "purchase",
-        "last_seen": "2026-12-11",
-        "status": "quiet"
+        "last_seen": "2026-12-14",
+        "status": "ok"
       },
       {
         "event": "signup_click",
@@ -63,18 +63,41 @@ window.DASHBOARD_DATA = {
       },
       {
         "event": "sign_up",
-        "last_seen": "2026-12-11",
-        "status": "quiet"
+        "last_seen": "2026-12-14",
+        "status": "ok"
       }
     ]
   },
   "shopify": {
     "connected": true,
-    "orders": 6,
-    "revenue": 251.94,
-    "upsell_orders": 6,
-    "upsell_revenue": 102.0,
+    "orders": 8,
+    "revenue": 326.83,
+    "upsell_orders": 7,
+    "upsell_revenue": 116.99,
     "recent": [
+      {
+        "name": "#1008",
+        "created_at": "2026-12-14T16:44:07Z",
+        "test": true,
+        "total": 44.94,
+        "items": [
+          "1 x Return to Real (Paperback)",
+          "1 x Return to Real Audiobook (Download)"
+        ],
+        "source": "wp_landing_hero",
+        "ga_stitched": true
+      },
+      {
+        "name": "#1007",
+        "created_at": "2026-12-14T15:26:12Z",
+        "test": true,
+        "total": 29.95,
+        "items": [
+          "1 x Return to Real (Paperback)"
+        ],
+        "source": "wp_landing_hero",
+        "ga_stitched": true
+      },
       {
         "name": "#1006",
         "created_at": "2026-12-14T14:05:53Z",
@@ -152,16 +175,20 @@ window.DASHBOARD_DATA = {
   "crm": {
     "connected": true,
     "provider": "Kit",
-    "contacts": 9,
-    "signups_in_period": 9,
+    "contacts": 10,
+    "signups_in_period": 10,
     "by_utm_source": {
+      "direct": 3,
       "final_review": 3,
-      "direct": 2,
       "final_test": 1,
       "final_check": 1,
       "test": 2
     },
     "recent": [
+      {
+        "first_name": "Victor",
+        "created_at": "2026-12-14T16:48:08Z"
+      },
       {
         "first_name": "Victor",
         "created_at": "2026-12-14T13:59:58Z"
@@ -201,7 +228,7 @@ window.DASHBOARD_DATA = {
     ]
   },
   "summary": {
-    "text": "15 Buy clicks led to 6 orders. 16 Sign Up clicks led to 9 completed sign-ups. GA4 shows 3 purchases and Shopify 6 orders; GA4 can take up to a day to catch up.",
+    "text": "23 Buy clicks led to 8 orders. 21 Sign Up clicks led to 10 completed sign-ups. GA4 shows 5 purchases and Shopify 8 orders; GA4 can take up to a day to catch up.",
     "source": "template"
   }
 };
