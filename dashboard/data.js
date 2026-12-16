@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-16T04:55:13+00:00",
+  "generated_at": "2026-12-16T20:07:45+00:00",
   "period": {
     "start": "2026-12-09",
     "end": "2026-12-16"
