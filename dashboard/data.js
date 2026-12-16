@@ -1,8 +1,8 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-15T08:11:18+00:00",
+  "generated_at": "2026-12-16T04:55:13+00:00",
   "period": {
     "start": "2026-12-09",
-    "end": "2026-12-15"
+    "end": "2026-12-16"
   },
   "ga4": {
     "connected": true,
@@ -21,7 +21,7 @@ window.DASHBOARD_DATA = {
       },
       "purchase": {
         "events": 5,
-        "users": 4
+        "users": 5
       },
       "signup_click": {
         "events": 21,
@@ -32,9 +32,9 @@ window.DASHBOARD_DATA = {
         "users": 5
       }
     },
-    "purchase_revenue": 226.95,
+    "purchase_revenue": 241.94,
     "transactions": 5,
-    "upsell_transactions": 6,
+    "upsell_transactions": 7,
     "health": [
       {
         "event": "page_view",
