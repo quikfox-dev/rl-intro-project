@@ -1,8 +1,8 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-22T17:48:30+00:00",
+  "generated_at": "2026-12-23T17:42:08+00:00",
   "period": {
     "start": "2026-12-09",
-    "end": "2026-12-22"
+    "end": "2026-12-23"
   },
   "ga4": {
     "connected": true,
@@ -32,7 +32,7 @@ window.DASHBOARD_DATA = {
         "users": 5
       }
     },
-    "purchase_revenue": 241.93999999999997,
+    "purchase_revenue": 241.94,
     "transactions": 5,
     "upsell_transactions": 7,
     "health": [
