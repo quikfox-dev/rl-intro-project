@@ -1,8 +1,8 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-27T17:14:36+00:00",
+  "generated_at": "2026-12-28T21:18:13+00:00",
   "period": {
     "start": "2026-12-09",
-    "end": "2026-12-27"
+    "end": "2026-12-28"
   },
   "ga4": {
     "connected": true,
@@ -32,38 +32,38 @@ window.DASHBOARD_DATA = {
         "users": 5
       }
     },
-    "purchase_revenue": 241.94,
+    "purchase_revenue": 241.93999999999997,
     "transactions": 5,
     "upsell_transactions": 7,
     "health": [
       {
         "event": "page_view",
-        "last_seen": "2026-12-14",
+        "last_seen": null,
         "status": "quiet"
       },
       {
         "event": "buy_click",
-        "last_seen": "2026-12-14",
+        "last_seen": null,
         "status": "quiet"
       },
       {
         "event": "begin_checkout",
-        "last_seen": "2026-12-14",
+        "last_seen": null,
         "status": "quiet"
       },
       {
         "event": "purchase",
-        "last_seen": "2026-12-14",
+        "last_seen": null,
         "status": "quiet"
       },
       {
         "event": "signup_click",
-        "last_seen": "2026-12-14",
+        "last_seen": null,
         "status": "quiet"
       },
       {
         "event": "sign_up",
-        "last_seen": "2026-12-14",
+        "last_seen": null,
         "status": "quiet"
       }
     ]
