@@ -1,8 +1,8 @@
 window.DASHBOARD_DATA = {
-  "generated_at": "2026-12-30T23:07:00+00:00",
+  "generated_at": "2026-12-31T18:21:32+00:00",
   "period": {
     "start": "2026-12-09",
-    "end": "2026-12-30"
+    "end": "2026-12-31"
   },
   "ga4": {
     "connected": true,
